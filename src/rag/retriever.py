@@ -1,3 +1,4 @@
+from pathlib import PureWindowsPath
 from typing import NotRequired, TypedDict
 
 from src.vector_db.indexer import search_chunks
@@ -52,7 +53,7 @@ def retrieve_guidelines(
 				"page": page,
 				"jurisdiction": result_jurisdiction,
 				"score": float(score),
-				"title": str(payload.get("title") or source.rsplit("\\", maxsplit=1)[-1]),
+				"title": str(payload.get("title") or PureWindowsPath(source).name),
 				"publisher": str(payload.get("publisher") or ""),
 				"publication_year": str(payload.get("publication_year") or ""),
 				"document_type": str(payload.get("document_type") or ""),
@@ -61,3 +62,45 @@ def retrieve_guidelines(
 			}
 		)
 	return passages
+
+CASE_SUMMARY_LIMIT = 4
+DIAGNOSIS_LIMIT = 2
+MANAGEMENT_LIMIT = 3
+MAX_DIAGNOSIS_QUERIES = 4
+MAX_MANAGEMENT_QUERIES = 2
+
+
+def retrieve_for_case(
+	summary: str,
+	diagnosis_names: list[str],
+	cap: int,
+) -> list[GuidelinePassage]:
+	"""Search for the case, each leading diagnosis and its management; dedupe and cap.
+
+	Rare diagnoses are reached by name rather than by similarity to the symptom story.
+	"""
+	queries: list[tuple[str, int]] = [(summary, CASE_SUMMARY_LIMIT)]
+	queries.extend(
+		(name, DIAGNOSIS_LIMIT) for name in diagnosis_names[:MAX_DIAGNOSIS_QUERIES]
+	)
+	queries.extend(
+		(f"{name} treatment management", MANAGEMENT_LIMIT)
+		for name in diagnosis_names[:MAX_MANAGEMENT_QUERIES]
+	)
+	# Round-robin across queries so every diagnosis and the management searches keep their
+	# best passages under the cap (scores from different queries are not comparable).
+	per_query = [
+		retrieve_guidelines(query, limit=limit) for query, limit in queries if query.strip()
+	]
+	selected: list[GuidelinePassage] = []
+	seen: set[tuple[str, int, str]] = set()
+	for rank in range(max((len(results) for results in per_query), default=0)):
+		for results in per_query:
+			if rank >= len(results) or len(selected) >= cap:
+				continue
+			passage = results[rank]
+			key = (passage["source"], passage["page"], passage["text"])
+			if key not in seen:
+				seen.add(key)
+				selected.append(passage)
+	return selected

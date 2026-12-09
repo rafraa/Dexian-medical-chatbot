@@ -1,0 +1,39 @@
+{
+  "cases": [
+    {
+      "id": "lemierre",
+      "text": "I'm 19. About a week ago I had a really bad sore throat that got better on its own. Now I have a high fever with shaking chills, the left side of my neck is swollen and very painful, and since yesterday I have a cough and get short of breath.",
+      "clinical_findings": [
+        "recent pharyngitis",
+        "high fever with rigors",
+        "unilateral neck swelling and tenderness",
+        "cough",
+        "dyspnea",
+        "young adult"
+      ],
+      "expected": [
+        "Lemierre syndrome",
+        "Lemierre's syndrome",
+        "septic thrombophlebitis of the internal jugular vein"
+      ]
+    },
+    {
+      "id": "porphyria",
+      "text": "I'm a 26-year-old woman. For the last 3 days I've had really bad stomach pain all over, plus vomiting and constipation. My CT scan and blood tests were normal. Now my heart is racing, my upper arms and thighs feel weak, and my urine looks dark reddish-brown. My sodium was 128. It started 5 days after a new birth control pill and a strict diet, and I've had two milder episodes around my period.",
+      "clinical_findings": [
+        "severe diffuse abdominal pain with normal imaging",
+        "vomiting and constipation",
+        "tachycardia",
+        "proximal muscle weakness",
+        "red-brown urine",
+        "hyponatremia (Na 128)",
+        "recurrent attacks after oral contraceptive and fasting"
+      ],
+      "expected": [
+        "acute intermittent porphyria",
+        "acute porphyria",
+        "acute hepatic porphyria"
+      ]
+    }
+  ]
+}

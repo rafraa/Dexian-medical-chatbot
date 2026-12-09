@@ -6,28 +6,80 @@ from pathlib import Path
 
 from pypdf import PdfReader
 
+_XML_SUFFIXES = frozenset({".nxml", ".xml"})
+
 
 def _clean_text(text: str) -> str:
 	"""Normalize repeated whitespace in extracted document content."""
 	return " ".join(text.replace("\xa0", " ").replace("\u200b", " ").split())
 
 
-def _extract_nxml_text(path: Path) -> str:
-	"""Extract readable text from an NXML document."""
-	try:
-		root = ET.parse(str(path)).getroot()
-	except ET.ParseError:
-		return ""
+# JATS elements that sit inside a sentence; everything else is treated as a block boundary.
+_INLINE_XML_TAGS = frozenset(
+	{
+		"abbrev",
+		"bold",
+		"email",
+		"ext-link",
+		"inline-formula",
+		"italic",
+		"monospace",
+		"named-content",
+		"sc",
+		"styled-content",
+		"sub",
+		"sup",
+		"underline",
+		"uri",
+		"xref",
+	}
+)
+# Bibliography lists add citation noise to retrieval without clinical content.
+_SKIPPED_XML_TAGS = frozenset({"ref-list"})
+# Elements holding a document's substantive text, as opposed to metadata or references.
+_CONTENT_XML_TAGS = frozenset({"body", "abstract"})
+_BLOCK_BREAK = "\x00"
 
-	parts: list[str] = []
-	for node in root.iter():
-		text = node.text or ""
-		if text and text.strip():
-			parts.append(_clean_text(text))
-	for node in root.iter():
-		if node.tail and node.tail.strip():
-			parts.append(_clean_text(node.tail))
-	return "\n\n".join(parts).strip()
+
+def _xml_text(root: ET.Element) -> str:
+	"""Extract readable text in document order, keeping inline markup within its sentence."""
+	pieces: list[str] = []
+
+	def walk(element: ET.Element) -> None:
+		is_block = _xml_local_name(element.tag) not in _INLINE_XML_TAGS
+		if is_block:
+			pieces.append(_BLOCK_BREAK)
+		if element.text:
+			pieces.append(element.text)
+		for child in element:
+			if _xml_local_name(child.tag) not in _SKIPPED_XML_TAGS:
+				walk(child)
+			if child.tail:
+				pieces.append(child.tail)
+		if is_block:
+			pieces.append(_BLOCK_BREAK)
+
+	walk(root)
+	blocks = (_clean_text(block) for block in "".join(pieces).split(_BLOCK_BREAK))
+	return "\n\n".join(block for block in blocks if block)
+
+
+def _has_content_text(root: ET.Element) -> bool:
+	"""Whether a JATS document has body or abstract text, not just front/back matter.
+
+	Generic XML without these elements is treated as all content.
+	"""
+	content_nodes = [
+		node for node in root.iter() if _xml_local_name(node.tag) in _CONTENT_XML_TAGS
+	]
+	return not content_nodes or any(_xml_text(node) for node in content_nodes)
+
+
+def _parse_xml(path: Path) -> ET.Element | None:
+	try:
+		return ET.parse(str(path)).getroot()
+	except ET.ParseError:
+		return None
 
 
 def _xml_local_name(tag: str) -> str:
@@ -58,27 +110,34 @@ def extract_document_metadata(file_path: str | Path) -> dict[str, str]:
 	"""Extract identifiers and descriptive metadata available in the source file."""
 	path = Path(file_path)
 	suffix = path.suffix.lower()
-	if suffix in {".nxml", ".xml"}:
-		return _nxml_metadata(path)
-	metadata = {
-		"title": path.stem,
-		"document_type": suffix.lstrip(".").upper() or "document",
-	}
+	if suffix in _XML_SUFFIXES:
+		return _xml_metadata(path, _parse_xml(path))
 	if suffix == ".pdf":
-		pdf_metadata = PdfReader(str(path)).metadata
-		if pdf_metadata and pdf_metadata.title:
-			metadata["title"] = _clean_text(pdf_metadata.title)
-		if pdf_metadata and pdf_metadata.author:
-			metadata["author"] = _clean_text(pdf_metadata.author)
-		metadata["source_type"] = "document"
-		metadata["guideline_status"] = "not_verified"
+		return _pdf_metadata(path, PdfReader(str(path)))
+	return _basic_metadata(path)
+
+
+def _basic_metadata(path: Path) -> dict[str, str]:
+	return {
+		"title": path.stem,
+		"document_type": path.suffix.lower().lstrip(".").upper() or "document",
+	}
+
+
+def _pdf_metadata(path: Path, reader: PdfReader) -> dict[str, str]:
+	metadata = _basic_metadata(path)
+	pdf_metadata = reader.metadata
+	if pdf_metadata and pdf_metadata.title:
+		metadata["title"] = _clean_text(pdf_metadata.title)
+	if pdf_metadata and pdf_metadata.author:
+		metadata["author"] = _clean_text(pdf_metadata.author)
+	metadata["source_type"] = "document"
+	metadata["guideline_status"] = "not_verified"
 	return metadata
 
 
-def _nxml_metadata(path: Path) -> dict[str, str]:
-	try:
-		root = ET.parse(str(path)).getroot()
-	except ET.ParseError:
+def _xml_metadata(path: Path, root: ET.Element | None) -> dict[str, str]:
+	if root is None:
 		return {"title": path.stem, "document_type": path.suffix.lstrip(".").upper()}
 
 	root_name = _xml_local_name(root.tag)
@@ -168,7 +227,10 @@ def _extract_html_text(path: Path) -> str:
 def extract_pdf_pages(pdf_path: str | Path) -> list[dict[str, str | int]]:
 	"""Extract selectable text from a PDF, preserving its one-based page number."""
 	path = Path(pdf_path)
-	reader = PdfReader(str(path))
+	return _pdf_pages(path, PdfReader(str(path)))
+
+
+def _pdf_pages(path: Path, reader: PdfReader) -> list[dict[str, str | int]]:
 	pages: list[dict[str, str | int]] = []
 	for page_number, page in enumerate(reader.pages, start=1):
 		text = (page.extract_text() or "").strip()
@@ -177,55 +239,29 @@ def extract_pdf_pages(pdf_path: str | Path) -> list[dict[str, str | int]]:
 	return pages
 
 
+def _single_page(path: Path, text: str, metadata: dict[str, str]) -> list[dict[str, str | int]]:
+	if not text:
+		return []
+	return [{"text": text, "page": 1, "source": str(path), **metadata}]
+
+
 def extract_document_pages(file_path: str | Path) -> list[dict[str, str | int]]:
-	"""Extract text from PDF, plain text, or XML-like scientific source documents."""
+	"""Extract text and metadata from a supported file, reading and parsing it once."""
 	path = Path(file_path)
 	suffix = path.suffix.lower()
 
 	if suffix == ".pdf":
-		metadata = extract_document_metadata(path)
-		return [
-			{**page, **metadata}
-			for page in extract_pdf_pages(path)
-		]
-
+		reader = PdfReader(str(path))
+		metadata = _pdf_metadata(path, reader)
+		return [{**page, **metadata} for page in _pdf_pages(path, reader)]
 	if suffix in {".txt", ".md"}:
-		text = path.read_text(encoding="utf-8", errors="ignore").strip()
-		if not text:
-			return []
-		return [
-			{
-				"text": _clean_text(text),
-				"page": 1,
-				"source": str(path),
-				**extract_document_metadata(path),
-			}
-		]
-
-	if suffix in {".nxml", ".xml"}:
-		text = _extract_nxml_text(path)
-		if not text:
-			return []
-		return [
-			{
-				"text": text,
-				"page": 1,
-				"source": str(path),
-				**extract_document_metadata(path),
-			}
-		]
-
+		text = _clean_text(path.read_text(encoding="utf-8", errors="ignore"))
+		return _single_page(path, text, _basic_metadata(path))
+	if suffix in _XML_SUFFIXES:
+		root = _parse_xml(path)
+		text = _xml_text(root) if root is not None and _has_content_text(root) else ""
+		return _single_page(path, text, _xml_metadata(path, root))
 	if suffix in {".html", ".htm"}:
-		text = _extract_html_text(path)
-		if not text:
-			return []
-		return [
-			{
-				"text": text,
-				"page": 1,
-				"source": str(path),
-				**extract_document_metadata(path),
-			}
-		]
+		return _single_page(path, _extract_html_text(path), _basic_metadata(path))
 
 	raise ValueError(f"Unsupported input type: {path.suffix or 'unknown'}")

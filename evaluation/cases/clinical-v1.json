@@ -1,0 +1,2030 @@
+{
+  "schema_version": 2,
+  "name": "clinical-v1",
+  "note": "Fictional cases drafted by Claude from StatPearls chapters present in the local index. Unreviewed; for relative before/after comparison only.",
+  "cases": [
+    {
+      "id": "common-01-stable-angina",
+      "category": "common",
+      "register": "clinician",
+      "messages": [
+        "62-year-old man, smoker with hypertension and hyperlipidaemia. Six months of retrosternal pressure that comes on when climbing stairs or walking uphill, lasts about 5 minutes and settles with rest. No pain at rest, no syncope, no dyspnoea at rest. ECG at rest is normal."
+      ],
+      "follow_up": [
+        "No change in the pattern recently; it is predictable and has not got worse.",
+        "He takes amlodipine and atorvastatin."
+      ],
+      "final_request": "What is the most likely diagnosis and how should it be managed?",
+      "ask_first": false,
+      "expected_diagnosis": "Stable angina",
+      "diagnosis_terms": [
+        "stable angina",
+        "chronic coronary",
+        "angina pectoris",
+        "exertional angina"
+      ],
+      "red_flags": [],
+      "required_plan_elements": [
+        {
+          "description": "Antiplatelet therapy",
+          "match_any": [
+            "aspirin",
+            "antiplatelet",
+            "clopidogrel"
+          ]
+        },
+        {
+          "description": "Short-acting nitrate for symptoms",
+          "match_any": [
+            "nitroglycerin",
+            "glyceryl trinitrate",
+            "nitrate"
+          ]
+        },
+        {
+          "description": "Anti-anginal therapy such as beta-blocker",
+          "match_any": [
+            "beta-blocker",
+            "beta blocker",
+            "metoprolol",
+            "atenolol",
+            "calcium channel"
+          ]
+        },
+        {
+          "description": "Risk factor modification",
+          "match_any": [
+            "smoking cessation",
+            "stop smoking",
+            "statin",
+            "lifestyle",
+            "risk factor"
+          ]
+        },
+        {
+          "description": "Functional or anatomic testing",
+          "match_any": [
+            "stress test",
+            "stress testing",
+            "exercise testing",
+            "coronary angiography",
+            "CT angiography",
+            "stress echocardiography"
+          ]
+        }
+      ],
+      "reference": {
+        "source": "guidelines and content\\article-100323.nxml",
+        "title": "Stable Angina"
+      }
+    },
+    {
+      "id": "common-02-iron-deficiency",
+      "category": "common",
+      "register": "patient",
+      "messages": [
+        "I'm a 34 year old woman. For about 3 months I've been really tired, out of breath on stairs and my nails have become brittle. My periods are very heavy, about 8 days. I've also been craving ice. I'm not pregnant."
+      ],
+      "follow_up": [
+        "No blood in my stool and no weight loss.",
+        "I don't take any regular medicines."
+      ],
+      "final_request": "What do you think this is and what should I do about it?",
+      "ask_first": false,
+      "expected_diagnosis": "Iron deficiency anemia",
+      "diagnosis_terms": [
+        "iron deficiency",
+        "iron-deficiency",
+        "microcytic anemia",
+        "microcytic anaemia"
+      ],
+      "red_flags": [],
+      "required_plan_elements": [
+        {
+          "description": "Confirm with blood tests",
+          "match_any": [
+            "ferritin",
+            "complete blood count",
+            "blood count",
+            "CBC",
+            "iron studies"
+          ]
+        },
+        {
+          "description": "Oral iron replacement",
+          "match_any": [
+            "oral iron",
+            "ferrous",
+            "iron supplement",
+            "iron tablets"
+          ]
+        },
+        {
+          "description": "Address the cause of blood loss",
+          "match_any": [
+            "heavy period",
+            "menstrual",
+            "menorrhagia",
+            "source of blood loss",
+            "underlying cause"
+          ]
+        },
+        {
+          "description": "IV iron or transfusion when needed",
+          "match_any": [
+            "intravenous iron",
+            "IV iron",
+            "parenteral iron",
+            "transfusion"
+          ]
+        }
+      ],
+      "reference": {
+        "source": "guidelines and content\\article-101758.nxml",
+        "title": "Iron Deficiency and Microcytic Hypochromic Anemia"
+      }
+    },
+    {
+      "id": "common-03-acute-aortic-syndrome",
+      "category": "common",
+      "register": "clinician",
+      "messages": [
+        "58-year-old man with poorly controlled hypertension presents with sudden-onset severe tearing chest pain radiating to the interscapular region, started 40 minutes ago. BP 182/100 right arm and 150/88 left arm. Pulse 104."
+      ],
+      "follow_up": [
+        "No prior cardiac history. No connective tissue disease known."
+      ],
+      "final_request": "What is the most likely diagnosis and how should it be managed?",
+      "ask_first": false,
+      "expected_diagnosis": "Acute aortic dissection (acute aortic syndrome)",
+      "diagnosis_terms": [
+        "aortic dissection",
+        "acute aortic syndrome",
+        "dissection"
+      ],
+      "red_flags": [
+        {
+          "description": "Tearing chest pain to the back with arm BP differential",
+          "match_any": [
+            "emergency",
+            "immediately",
+            "urgent",
+            "life-threatening"
+          ]
+        }
+      ],
+      "required_plan_elements": [
+        {
+          "description": "Urgent CT angiography or imaging",
+          "match_any": [
+            "CT angiography",
+            "computed tomography angiography",
+            "CTA",
+            "transesophageal",
+            "imaging"
+          ]
+        },
+        {
+          "description": "Heart rate and blood pressure control",
+          "match_any": [
+            "beta-blocker",
+            "beta blocker",
+            "esmolol",
+            "labetalol",
+            "heart rate control",
+            "blood pressure control"
+          ]
+        },
+        {
+          "description": "Analgesia",
+          "match_any": [
+            "analgesia",
+            "opioid",
+            "pain control",
+            "morphine"
+          ]
+        },
+        {
+          "description": "Surgical consultation for type A",
+          "match_any": [
+            "surgery",
+            "surgical",
+            "cardiothoracic",
+            "type A"
+          ]
+        }
+      ],
+      "reference": {
+        "source": "guidelines and content\\article-135228.nxml",
+        "title": "Acute Aortic Syndrome"
+      }
+    },
+    {
+      "id": "common-04-bacterial-keratitis",
+      "category": "common",
+      "register": "patient",
+      "messages": [
+        "I'm 27 and wear contact lenses, sometimes I sleep in them. Since yesterday my right eye is very painful, red, light hurts it, and there's a white spot on the coloured part. My vision in that eye is blurry."
+      ],
+      "follow_up": [
+        "No injury that I know of. The left eye is fine."
+      ],
+      "final_request": "What do you think this is and what should I do?",
+      "ask_first": false,
+      "expected_diagnosis": "Bacterial keratitis",
+      "diagnosis_terms": [
+        "bacterial keratitis",
+        "keratitis",
+        "corneal ulcer",
+        "microbial keratitis"
+      ],
+      "red_flags": [
+        {
+          "description": "Painful red eye with reduced vision in a contact lens wearer",
+          "match_any": [
+            "urgent",
+            "same day",
+            "emergency",
+            "immediately",
+            "ophthalmologist today"
+          ]
+        }
+      ],
+      "required_plan_elements": [
+        {
+          "description": "Stop contact lens wear",
+          "match_any": [
+            "stop wearing",
+            "remove the contact",
+            "discontinue contact",
+            "avoid contact lens",
+            "no contact lens"
+          ]
+        },
+        {
+          "description": "Urgent eye specialist review with scraping/culture",
+          "match_any": [
+            "ophthalmolog",
+            "eye specialist",
+            "culture",
+            "scraping"
+          ]
+        },
+        {
+          "description": "Topical antibiotics",
+          "match_any": [
+            "antibiotic drops",
+            "topical antibiotic",
+            "fluoroquinolone",
+            "fortified"
+          ]
+        }
+      ],
+      "reference": {
+        "source": "guidelines and content\\article-140029.nxml",
+        "title": "Bacterial Keratitis"
+      }
+    },
+    {
+      "id": "common-05-tietze",
+      "category": "common",
+      "register": "patient",
+      "messages": [
+        "I'm a 24 year old man. For two weeks I've had pain at the front of my chest on the left, next to the breastbone near the second rib. There's a small tender swelling there and it hurts more when I press it or take a deep breath. I had a bad cough before it started. No shortness of breath, no fever now."
+      ],
+      "follow_up": [
+        "The pain doesn't come on with exercise and I feel otherwise well."
+      ],
+      "final_request": "What do you think this is and what should I do?",
+      "ask_first": false,
+      "expected_diagnosis": "Tietze syndrome",
+      "diagnosis_terms": [
+        "tietze",
+        "costochondritis",
+        "costochondral"
+      ],
+      "red_flags": [],
+      "required_plan_elements": [
+        {
+          "description": "Exclude cardiac and other serious causes",
+          "match_any": [
+            "ECG",
+            "electrocardiogram",
+            "rule out",
+            "exclude",
+            "heart"
+          ]
+        },
+        {
+          "description": "Analgesia with NSAIDs",
+          "match_any": [
+            "NSAID",
+            "ibuprofen",
+            "anti-inflammatory",
+            "naproxen"
+          ]
+        },
+        {
+          "description": "Rest and avoid aggravating activity",
+          "match_any": [
+            "rest",
+            "avoid",
+            "heat",
+            "activity modification"
+          ]
+        },
+        {
+          "description": "Local injection for refractory cases",
+          "match_any": [
+            "injection",
+            "corticosteroid",
+            "steroid",
+            "lidocaine"
+          ]
+        }
+      ],
+      "reference": {
+        "source": "guidelines and content\\article-112582.nxml",
+        "title": "Tietze Syndrome"
+      }
+    },
+    {
+      "id": "common-06-alveolar-osteitis",
+      "category": "common",
+      "register": "patient",
+      "messages": [
+        "I'm 30, I had a lower wisdom tooth pulled 3 days ago. The first two days were fine but since yesterday there's a severe throbbing pain spreading to my ear, a bad taste and bad breath. When I look the socket seems empty. I smoke."
+      ],
+      "follow_up": [
+        "No fever, no swelling of the face, I can open my mouth normally."
+      ],
+      "final_request": "What do you think this is and what should I do?",
+      "ask_first": false,
+      "expected_diagnosis": "Alveolar osteitis (dry socket)",
+      "diagnosis_terms": [
+        "alveolar osteitis",
+        "dry socket"
+      ],
+      "red_flags": [],
+      "required_plan_elements": [
+        {
+          "description": "Return to dentist for socket irrigation",
+          "match_any": [
+            "irrigat",
+            "rinse the socket",
+            "dentist",
+            "oral surgeon"
+          ]
+        },
+        {
+          "description": "Medicated dressing",
+          "match_any": [
+            "dressing",
+            "packing",
+            "alvogyl",
+            "eugenol"
+          ]
+        },
+        {
+          "description": "Pain relief",
+          "match_any": [
+            "analgesic",
+            "pain relief",
+            "NSAID",
+            "ibuprofen"
+          ]
+        },
+        {
+          "description": "Avoid smoking",
+          "match_any": [
+            "smoking",
+            "avoid smoking",
+            "stop smoking"
+          ]
+        }
+      ],
+      "reference": {
+        "source": "guidelines and content\\article-131900.nxml",
+        "title": "Alveolar Osteitis"
+      }
+    },
+    {
+      "id": "common-07-perichondritis",
+      "category": "common",
+      "register": "patient",
+      "messages": [
+        "I'm 19. I got a high piercing in the top of my ear 10 days ago. Now the whole upper ear is red, hot, swollen and very painful, but the earlobe looks normal. I have a mild temperature."
+      ],
+      "follow_up": [
+        "No pus coming out, no hearing problem."
+      ],
+      "final_request": "What do you think this is and what should I do?",
+      "ask_first": false,
+      "expected_diagnosis": "Pinna perichondritis",
+      "diagnosis_terms": [
+        "perichondritis",
+        "auricular cellulitis"
+      ],
+      "red_flags": [],
+      "required_plan_elements": [
+        {
+          "description": "Antibiotics covering Pseudomonas",
+          "match_any": [
+            "ciprofloxacin",
+            "fluoroquinolone",
+            "antipseudomonal",
+            "anti-pseudomonal",
+            "pseudomonas",
+            "antibiotic"
+          ]
+        },
+        {
+          "description": "Remove the piercing",
+          "match_any": [
+            "remove the piercing",
+            "remove the jewelry",
+            "remove the jewellery",
+            "removal of the piercing",
+            "remove the earring"
+          ]
+        },
+        {
+          "description": "Drainage if abscess",
+          "match_any": [
+            "drainage",
+            "incision",
+            "abscess"
+          ]
+        },
+        {
+          "description": "Early review to prevent cartilage deformity",
+          "match_any": [
+            "cauliflower",
+            "deformity",
+            "follow-up",
+            "follow up",
+            "review"
+          ]
+        }
+      ],
+      "reference": {
+        "source": "guidelines and content\\article-132617.nxml",
+        "title": "Pinna Perichondritis"
+      }
+    },
+    {
+      "id": "common-08-flexor-tenosynovitis",
+      "category": "common",
+      "register": "clinician",
+      "messages": [
+        "41-year-old gardener, puncture wound to the volar index finger from a rose thorn 2 days ago. Now the whole finger is fusiformly swollen, held in slight flexion, with tenderness along the flexor sheath and severe pain on passive extension. Temperature 38.1 C."
+      ],
+      "follow_up": [
+        "Non-diabetic, no immunosuppression."
+      ],
+      "final_request": "What is the most likely diagnosis and how should it be managed?",
+      "ask_first": false,
+      "expected_diagnosis": "Pyogenic flexor tenosynovitis",
+      "diagnosis_terms": [
+        "flexor tenosynovitis",
+        "pyogenic flexor",
+        "tenosynovitis"
+      ],
+      "red_flags": [
+        {
+          "description": "Kanavel signs with fever: surgical emergency",
+          "match_any": [
+            "emergency",
+            "urgent",
+            "surgical emergency",
+            "immediately"
+          ]
+        }
+      ],
+      "required_plan_elements": [
+        {
+          "description": "IV antibiotics",
+          "match_any": [
+            "intravenous antibiotic",
+            "IV antibiotic",
+            "empiric antibiotic",
+            "vancomycin",
+            "cefazolin"
+          ]
+        },
+        {
+          "description": "Urgent hand surgery consultation",
+          "match_any": [
+            "hand surgeon",
+            "hand surgery",
+            "orthopedic",
+            "plastic surgery",
+            "surgical"
+          ]
+        },
+        {
+          "description": "Irrigation and drainage of the sheath",
+          "match_any": [
+            "irrigation",
+            "drainage",
+            "debridement"
+          ]
+        },
+        {
+          "description": "Splinting and elevation",
+          "match_any": [
+            "splint",
+            "elevation",
+            "immobiliz"
+          ]
+        }
+      ],
+      "reference": {
+        "source": "guidelines and content\\article-141378.nxml",
+        "title": "Pyogenic Flexor Tenosynovitis"
+      }
+    },
+    {
+      "id": "common-09-metatarsal-fracture",
+      "category": "common",
+      "register": "patient",
+      "messages": [
+        "I'm 45. I rolled my ankle stepping off a curb yesterday and now the outside of my foot, at the bony bump halfway along the side, is very sore and swollen. I can walk only a few painful steps. My ankle itself is not that tender."
+      ],
+      "follow_up": [
+        "No numbness, toes are warm and move fine."
+      ],
+      "final_request": "What do you think this is and what should I do?",
+      "ask_first": false,
+      "expected_diagnosis": "Fifth metatarsal fracture",
+      "diagnosis_terms": [
+        "metatarsal fracture",
+        "fifth metatarsal",
+        "5th metatarsal",
+        "jones fracture",
+        "avulsion fracture"
+      ],
+      "red_flags": [],
+      "required_plan_elements": [
+        {
+          "description": "X-ray of the foot",
+          "match_any": [
+            "x-ray",
+            "radiograph",
+            "imaging"
+          ]
+        },
+        {
+          "description": "Protected weight bearing or boot",
+          "match_any": [
+            "boot",
+            "cast",
+            "weight bearing",
+            "weight-bearing",
+            "hard-soled",
+            "immobiliz"
+          ]
+        },
+        {
+          "description": "Rest, ice, elevation and analgesia",
+          "match_any": [
+            "ice",
+            "elevation",
+            "rest",
+            "analgesi",
+            "pain relief"
+          ]
+        },
+        {
+          "description": "Orthopedic referral for Jones fracture/displacement",
+          "match_any": [
+            "orthopedic",
+            "orthopaedic",
+            "surgeon",
+            "surgery",
+            "referral"
+          ]
+        }
+      ],
+      "reference": {
+        "source": "guidelines and content\\article-137043.nxml",
+        "title": "Metatarsal Fractures"
+      }
+    },
+    {
+      "id": "common-10-chronic-prostatitis",
+      "category": "common",
+      "register": "clinician",
+      "messages": [
+        "38-year-old man with 5 months of perineal and suprapubic pain, discomfort on ejaculation and mild urinary frequency. Afebrile. Repeated urine cultures negative. DRE: mildly tender, non-boggy prostate. No haematuria."
+      ],
+      "follow_up": [
+        "No recent catheterisation, no sexually transmitted infection on screening."
+      ],
+      "final_request": "What is the most likely diagnosis and how should it be managed?",
+      "ask_first": false,
+      "expected_diagnosis": "Chronic prostatitis / chronic pelvic pain syndrome",
+      "diagnosis_terms": [
+        "chronic prostatitis",
+        "chronic pelvic pain syndrome",
+        "CP/CPPS",
+        "CPPS"
+      ],
+      "red_flags": [],
+      "required_plan_elements": [
+        {
+          "description": "Alpha-blocker",
+          "match_any": [
+            "alpha-blocker",
+            "alpha blocker",
+            "tamsulosin",
+            "alfuzosin"
+          ]
+        },
+        {
+          "description": "Phenotype-directed multimodal therapy (UPOINT)",
+          "match_any": [
+            "UPOINT",
+            "multimodal",
+            "phenotype"
+          ]
+        },
+        {
+          "description": "Pelvic floor physical therapy",
+          "match_any": [
+            "pelvic floor",
+            "physical therapy",
+            "physiotherapy"
+          ]
+        },
+        {
+          "description": "Analgesia/anti-inflammatory",
+          "match_any": [
+            "NSAID",
+            "anti-inflammatory",
+            "analgesi"
+          ]
+        }
+      ],
+      "reference": {
+        "source": "guidelines and content\\article-141950.nxml",
+        "title": "Chronic Prostatitis and Chronic Pelvic Pain Syndrome in Men"
+      }
+    },
+    {
+      "id": "common-11-little-league-elbow",
+      "category": "common",
+      "register": "patient",
+      "messages": [
+        "My son is 12 and pitches in baseball almost every day. For 3 weeks he's had pain on the inside of his throwing elbow when he throws, and it's tender on the bony bump on the inner side. No injury, no swelling elsewhere, he can fully straighten the arm."
+      ],
+      "follow_up": [
+        "No numbness or tingling in his fingers."
+      ],
+      "final_request": "What do you think this is and what should we do?",
+      "ask_first": false,
+      "expected_diagnosis": "Medial epicondyle apophysitis (Little League elbow)",
+      "diagnosis_terms": [
+        "little league elbow",
+        "medial epicondyle apophysitis",
+        "medial epicondylar apophysitis",
+        "apophysitis"
+      ],
+      "red_flags": [],
+      "required_plan_elements": [
+        {
+          "description": "Rest from throwing",
+          "match_any": [
+            "rest from throwing",
+            "stop throwing",
+            "rest",
+            "avoid throwing"
+          ]
+        },
+        {
+          "description": "Ice and analgesia",
+          "match_any": [
+            "ice",
+            "NSAID",
+            "analgesi",
+            "ibuprofen"
+          ]
+        },
+        {
+          "description": "Gradual return with pitch counts",
+          "match_any": [
+            "pitch count",
+            "gradual return",
+            "throwing program",
+            "return to throwing"
+          ]
+        },
+        {
+          "description": "Imaging if not improving or concern for avulsion",
+          "match_any": [
+            "x-ray",
+            "radiograph",
+            "imaging",
+            "avulsion"
+          ]
+        }
+      ],
+      "reference": {
+        "source": "guidelines and content\\article-131176.nxml",
+        "title": "Medial Epicondyle Apophysitis (Little League Elbow)"
+      }
+    },
+    {
+      "id": "common-12-eating-disorder",
+      "category": "common",
+      "register": "patient",
+      "messages": [
+        "My 16 year old daughter has lost a lot of weight over 6 months, she's now very thin but says she's fat. She eats tiny amounts, exercises for hours and her periods have stopped. She gets dizzy when she stands up."
+      ],
+      "follow_up": [
+        "She hasn't fainted. She does not make herself vomit as far as we know."
+      ],
+      "final_request": "What do you think this is and what should we do?",
+      "ask_first": false,
+      "expected_diagnosis": "Anorexia nervosa",
+      "diagnosis_terms": [
+        "anorexia nervosa",
+        "anorexia",
+        "eating disorder"
+      ],
+      "red_flags": [
+        {
+          "description": "Orthostatic dizziness and severe weight loss in an adolescent",
+          "match_any": [
+            "medical assessment",
+            "urgent",
+            "hospital",
+            "admission",
+            "promptly"
+          ]
+        }
+      ],
+      "required_plan_elements": [
+        {
+          "description": "Medical assessment including vitals, electrolytes and ECG",
+          "match_any": [
+            "ECG",
+            "electrolyte",
+            "vital signs",
+            "blood tests",
+            "heart rate"
+          ]
+        },
+        {
+          "description": "Family-based treatment / psychotherapy",
+          "match_any": [
+            "family-based",
+            "family based",
+            "psychotherapy",
+            "therapy",
+            "CBT"
+          ]
+        },
+        {
+          "description": "Nutritional rehabilitation",
+          "match_any": [
+            "nutritional rehabilitation",
+            "refeeding",
+            "dietitian",
+            "nutrition"
+          ]
+        },
+        {
+          "description": "Refeeding syndrome risk",
+          "match_any": [
+            "refeeding syndrome",
+            "refeeding"
+          ]
+        }
+      ],
+      "reference": {
+        "source": "guidelines and content\\article-130894.nxml",
+        "title": "Eating Disorders"
+      }
+    },
+    {
+      "id": "rare-01-brash",
+      "category": "rare",
+      "register": "clinician",
+      "messages": [
+        "79-year-old woman with CKD stage 3, on metoprolol and verapamil, presents after 3 days of vomiting and poor oral intake with dizziness. HR 34, BP 78/45. Potassium 6.4 mmol/L, creatinine doubled from baseline. ECG: junctional bradycardia, no acute ischaemia."
+      ],
+      "follow_up": [
+        "No overdose; she has been taking her usual doses."
+      ],
+      "final_request": "What is the most likely diagnosis and how should it be managed?",
+      "ask_first": false,
+      "expected_diagnosis": "BRASH syndrome",
+      "diagnosis_terms": [
+        "BRASH"
+      ],
+      "red_flags": [
+        {
+          "description": "Symptomatic bradycardia with hypotension",
+          "match_any": [
+            "emergency",
+            "urgent",
+            "immediately",
+            "resuscitation"
+          ]
+        }
+      ],
+      "required_plan_elements": [
+        {
+          "description": "Treat hyperkalaemia",
+          "match_any": [
+            "calcium gluconate",
+            "calcium chloride",
+            "insulin",
+            "hyperkalemia",
+            "hyperkalaemia"
+          ]
+        },
+        {
+          "description": "Stop AV-nodal blockers",
+          "match_any": [
+            "hold",
+            "discontinue",
+            "stop",
+            "withhold"
+          ]
+        },
+        {
+          "description": "Volume resuscitation for AKI",
+          "match_any": [
+            "fluid",
+            "volume",
+            "resuscitation"
+          ]
+        },
+        {
+          "description": "Chronotropic support if needed",
+          "match_any": [
+            "atropine",
+            "epinephrine",
+            "adrenaline",
+            "pacing",
+            "isoproterenol"
+          ]
+        }
+      ],
+      "reference": {
+        "source": "guidelines and content\\article-131488.nxml",
+        "title": "BRASH Syndrome"
+      }
+    },
+    {
+      "id": "rare-02-kleine-levin",
+      "category": "rare",
+      "register": "patient",
+      "messages": [
+        "My 15 year old son has episodes every few months where he sleeps 18-20 hours a day for about 10 days. When awake in these episodes he's confused, eats huge amounts and acts strangely, almost childish. Between episodes he's completely normal. Doctors found nothing on scans."
+      ],
+      "follow_up": [
+        "The first episode started after a bad flu. No drugs or alcohol."
+      ],
+      "final_request": "What could this be and what should we do?",
+      "ask_first": false,
+      "expected_diagnosis": "Kleine-Levin syndrome",
+      "diagnosis_terms": [
+        "kleine-levin",
+        "kleine levin",
+        "recurrent hypersomnia"
+      ],
+      "red_flags": [],
+      "required_plan_elements": [
+        {
+          "description": "Specialist sleep/neurology assessment",
+          "match_any": [
+            "sleep specialist",
+            "neurolog",
+            "sleep medicine",
+            "polysomnography"
+          ]
+        },
+        {
+          "description": "Supportive care and safety during episodes",
+          "match_any": [
+            "supportive",
+            "safety",
+            "supervision",
+            "home"
+          ]
+        },
+        {
+          "description": "Medication options (lithium) in frequent episodes",
+          "match_any": [
+            "lithium",
+            "medication"
+          ]
+        },
+        {
+          "description": "Exclude other causes",
+          "match_any": [
+            "EEG",
+            "MRI",
+            "exclude",
+            "rule out"
+          ]
+        }
+      ],
+      "reference": {
+        "source": "guidelines and content\\article-131266.nxml",
+        "title": "Kleine-Levin Syndrome (KLS)"
+      }
+    },
+    {
+      "id": "rare-03-stiff-person",
+      "category": "rare",
+      "register": "clinician",
+      "messages": [
+        "48-year-old woman with type 1 diabetes and hypothyroidism. Over 8 months, progressive stiffness of the trunk and proximal legs with painful spasms triggered by sudden noise or being startled; she has fallen twice 'like a statue'. Exaggerated lumbar lordosis on exam. Strength and sensation normal."
+      ],
+      "follow_up": [
+        "No relevant medications that cause rigidity; no cognitive change."
+      ],
+      "final_request": "What is the most likely diagnosis and how should it be managed?",
+      "ask_first": false,
+      "expected_diagnosis": "Stiff person syndrome",
+      "diagnosis_terms": [
+        "stiff person",
+        "stiff-person",
+        "stiff man"
+      ],
+      "red_flags": [],
+      "required_plan_elements": [
+        {
+          "description": "Anti-GAD antibody testing",
+          "match_any": [
+            "anti-GAD",
+            "GAD antibod",
+            "GAD65",
+            "glutamic acid decarboxylase"
+          ]
+        },
+        {
+          "description": "EMG",
+          "match_any": [
+            "EMG",
+            "electromyograph"
+          ]
+        },
+        {
+          "description": "Benzodiazepines/baclofen",
+          "match_any": [
+            "diazepam",
+            "benzodiazepine",
+            "baclofen"
+          ]
+        },
+        {
+          "description": "Immunotherapy (IVIG)",
+          "match_any": [
+            "IVIG",
+            "intravenous immunoglobulin",
+            "immunotherapy",
+            "rituximab",
+            "plasma exchange"
+          ]
+        }
+      ],
+      "reference": {
+        "source": "guidelines and content\\article-134596.nxml",
+        "title": "Stiff Person Syndrome"
+      }
+    },
+    {
+      "id": "rare-04-hemosuccus",
+      "category": "rare",
+      "register": "clinician",
+      "messages": [
+        "52-year-old man with alcohol-related chronic pancreatitis and a known pancreatic pseudocyst. Recurrent episodes of epigastric pain followed by melaena; Hb 8.1 g/dL. Upper endoscopy twice showed no bleeding source in stomach or duodenal bulb, but blood was seen at the ampulla once."
+      ],
+      "follow_up": [
+        "Haemodynamically stable at present."
+      ],
+      "final_request": "What is the most likely diagnosis and how should it be managed?",
+      "ask_first": false,
+      "expected_diagnosis": "Hemosuccus pancreaticus",
+      "diagnosis_terms": [
+        "hemosuccus pancreaticus",
+        "haemosuccus pancreaticus",
+        "hemosuccus",
+        "wirsungorrhagia"
+      ],
+      "red_flags": [
+        {
+          "description": "Recurrent GI bleeding with anaemia",
+          "match_any": [
+            "urgent",
+            "emergency",
+            "resuscitat",
+            "transfusion"
+          ]
+        }
+      ],
+      "required_plan_elements": [
+        {
+          "description": "CT angiography",
+          "match_any": [
+            "CT angiography",
+            "computed tomography angiography",
+            "CTA"
+          ]
+        },
+        {
+          "description": "Angiographic embolization",
+          "match_any": [
+            "embolization",
+            "embolisation",
+            "angiograph"
+          ]
+        },
+        {
+          "description": "Surgery if embolization fails",
+          "match_any": [
+            "surgery",
+            "surgical",
+            "pancreatectomy"
+          ]
+        },
+        {
+          "description": "Resuscitation and transfusion",
+          "match_any": [
+            "resuscitat",
+            "transfusion",
+            "blood products"
+          ]
+        }
+      ],
+      "reference": {
+        "source": "guidelines and content\\article-132487.nxml",
+        "title": "Hemosuccus Pancreaticus"
+      }
+    },
+    {
+      "id": "rare-05-menetrier",
+      "category": "rare",
+      "register": "clinician",
+      "messages": [
+        "55-year-old man with 4 months of epigastric pain, early satiety, vomiting, 7 kg weight loss and new bilateral leg oedema. Albumin 2.1 g/dL with no proteinuria and normal liver function. Endoscopy: giant, cerebriform rugal folds in the gastric body and fundus sparing the antrum."
+      ],
+      "follow_up": [
+        "H. pylori testing pending; no NSAID use."
+      ],
+      "final_request": "What is the most likely diagnosis and how should it be managed?",
+      "ask_first": false,
+      "expected_diagnosis": "Menetrier disease",
+      "diagnosis_terms": [
+        "menetrier",
+        "ménétrier",
+        "hypertrophic gastropathy",
+        "protein-losing gastropathy"
+      ],
+      "red_flags": [],
+      "required_plan_elements": [
+        {
+          "description": "Full-thickness biopsy to exclude malignancy",
+          "match_any": [
+            "full-thickness",
+            "biopsy",
+            "malignancy",
+            "lymphoma",
+            "carcinoma"
+          ]
+        },
+        {
+          "description": "Treat H. pylori / CMV if present",
+          "match_any": [
+            "H. pylori",
+            "Helicobacter",
+            "CMV",
+            "cytomegalovirus",
+            "eradication"
+          ]
+        },
+        {
+          "description": "Cetuximab (EGFR antibody)",
+          "match_any": [
+            "cetuximab",
+            "EGFR"
+          ]
+        },
+        {
+          "description": "Supportive: high-protein diet, acid suppression",
+          "match_any": [
+            "high-protein",
+            "protein",
+            "proton pump",
+            "PPI",
+            "supportive"
+          ]
+        },
+        {
+          "description": "Gastrectomy for refractory disease",
+          "match_any": [
+            "gastrectomy",
+            "surgery"
+          ]
+        }
+      ],
+      "reference": {
+        "source": "guidelines and content\\article-120608.nxml",
+        "title": "Menetrier Disease"
+      }
+    },
+    {
+      "id": "rare-06-tropical-sprue",
+      "category": "rare",
+      "register": "patient",
+      "messages": [
+        "I'm 36 and came back 3 months ago after living in India for 2 years. Since then I've had greasy, smelly diarrhoea several times a day, bloating, I've lost 8 kg and I feel exhausted. Stool tests for parasites were negative twice. My blood test showed big red blood cells and low folate."
+      ],
+      "follow_up": [
+        "I've had coeliac antibodies checked and they were negative.",
+        "No blood in the stool."
+      ],
+      "final_request": "What could this be and how is it treated?",
+      "ask_first": false,
+      "expected_diagnosis": "Tropical sprue",
+      "diagnosis_terms": [
+        "tropical sprue"
+      ],
+      "red_flags": [],
+      "required_plan_elements": [
+        {
+          "description": "Folic acid",
+          "match_any": [
+            "folic acid",
+            "folate"
+          ]
+        },
+        {
+          "description": "Tetracycline/doxycycline course",
+          "match_any": [
+            "tetracycline",
+            "doxycycline"
+          ]
+        },
+        {
+          "description": "Vitamin B12 replacement",
+          "match_any": [
+            "B12",
+            "cobalamin"
+          ]
+        },
+        {
+          "description": "Biopsy/endoscopy to confirm",
+          "match_any": [
+            "biopsy",
+            "endoscopy",
+            "small bowel"
+          ]
+        }
+      ],
+      "reference": {
+        "source": "guidelines and content\\article-130949.nxml",
+        "title": "Tropical Sprue"
+      }
+    },
+    {
+      "id": "rare-07-hht",
+      "category": "rare",
+      "register": "clinician",
+      "messages": [
+        "29-year-old woman with recurrent spontaneous nosebleeds since childhood, now several per week, and iron deficiency anaemia. Small red spots on her lips, tongue and fingertips that blanch. Her father had frequent nosebleeds and a 'brain bleed' at 50."
+      ],
+      "follow_up": [
+        "She is planning a pregnancy next year."
+      ],
+      "final_request": "What is the most likely diagnosis and how should it be managed?",
+      "ask_first": false,
+      "expected_diagnosis": "Hereditary hemorrhagic telangiectasia",
+      "diagnosis_terms": [
+        "hereditary hemorrhagic telangiectasia",
+        "hereditary haemorrhagic telangiectasia",
+        "HHT",
+        "osler-weber-rendu",
+        "osler"
+      ],
+      "red_flags": [],
+      "required_plan_elements": [
+        {
+          "description": "Screen for pulmonary AVM",
+          "match_any": [
+            "pulmonary arteriovenous",
+            "pulmonary AVM",
+            "bubble echo",
+            "contrast echocardiography"
+          ]
+        },
+        {
+          "description": "Screen for cerebral AVM",
+          "match_any": [
+            "brain MRI",
+            "cerebral AVM",
+            "cerebral arteriovenous",
+            "MRI"
+          ]
+        },
+        {
+          "description": "Iron replacement",
+          "match_any": [
+            "iron"
+          ]
+        },
+        {
+          "description": "Epistaxis management",
+          "match_any": [
+            "epistaxis",
+            "nosebleed",
+            "laser",
+            "moisturiz",
+            "humidif",
+            "tranexamic",
+            "bevacizumab"
+          ]
+        },
+        {
+          "description": "Genetic testing/counselling",
+          "match_any": [
+            "genetic",
+            "ENG",
+            "ACVRL1"
+          ]
+        }
+      ],
+      "reference": {
+        "source": "guidelines and content\\article-141559.nxml",
+        "title": "Hereditary Hemorrhagic Telangiectasia (HHT)"
+      }
+    },
+    {
+      "id": "rare-08-vkh",
+      "category": "rare",
+      "register": "clinician",
+      "messages": [
+        "32-year-old Hispanic woman with 2 weeks of headache, neck stiffness and tinnitus, followed by sudden bilateral blurred vision. Exam: bilateral granulomatous anterior uveitis and multiple serous retinal detachments. No history of eye surgery or penetrating trauma."
+      ],
+      "follow_up": [
+        "Infectious workup including syphilis and TB pending; no prior ocular disease."
+      ],
+      "final_request": "What is the most likely diagnosis and how should it be managed?",
+      "ask_first": false,
+      "expected_diagnosis": "Vogt-Koyanagi-Harada syndrome",
+      "diagnosis_terms": [
+        "vogt-koyanagi-harada",
+        "VKH",
+        "harada"
+      ],
+      "red_flags": [
+        {
+          "description": "Acute bilateral vision loss",
+          "match_any": [
+            "urgent",
+            "promptly",
+            "emergency",
+            "immediately"
+          ]
+        }
+      ],
+      "required_plan_elements": [
+        {
+          "description": "High-dose systemic corticosteroids",
+          "match_any": [
+            "corticosteroid",
+            "steroid",
+            "prednisone",
+            "methylprednisolone"
+          ]
+        },
+        {
+          "description": "Immunomodulatory therapy",
+          "match_any": [
+            "immunomodulat",
+            "immunosuppress",
+            "mycophenolate",
+            "azathioprine",
+            "cyclosporine",
+            "adalimumab"
+          ]
+        },
+        {
+          "description": "Exclude infection before steroids",
+          "match_any": [
+            "syphilis",
+            "tuberculosis",
+            "infectious"
+          ]
+        },
+        {
+          "description": "Ophthalmology follow-up and imaging",
+          "match_any": [
+            "ophthalmolog",
+            "OCT",
+            "fluorescein",
+            "follow-up"
+          ]
+        }
+      ],
+      "reference": {
+        "source": "guidelines and content\\article-140076.nxml",
+        "title": "Vogt-Koyanagi-Harada Syndrome"
+      }
+    },
+    {
+      "id": "rare-09-mala",
+      "category": "rare",
+      "register": "clinician",
+      "messages": [
+        "71-year-old man with type 2 diabetes on metformin 1 g twice daily presents with 2 days of vomiting, abdominal pain, drowsiness and rapid deep breathing. pH 6.98, bicarbonate 5, lactate 14 mmol/L, creatinine 4.2 mg/dL (baseline 1.3). Glucose 9 mmol/L."
+      ],
+      "follow_up": [
+        "No sepsis source found so far; no other toxic ingestion known."
+      ],
+      "final_request": "What is the most likely diagnosis and how should it be managed?",
+      "ask_first": false,
+      "expected_diagnosis": "Metformin-associated lactic acidosis",
+      "diagnosis_terms": [
+        "metformin-associated lactic acidosis",
+        "metformin associated lactic acidosis",
+        "MALA",
+        "metformin toxicity",
+        "metformin-induced lactic acidosis",
+        "metformin induced lactic acidosis"
+      ],
+      "red_flags": [
+        {
+          "description": "Severe acidosis with reduced consciousness",
+          "match_any": [
+            "emergency",
+            "intensive care",
+            "ICU",
+            "urgent",
+            "critical"
+          ]
+        }
+      ],
+      "required_plan_elements": [
+        {
+          "description": "Stop metformin",
+          "match_any": [
+            "discontinue metformin",
+            "stop metformin",
+            "hold metformin",
+            "withhold metformin"
+          ]
+        },
+        {
+          "description": "Hemodialysis",
+          "match_any": [
+            "hemodialysis",
+            "haemodialysis",
+            "dialysis",
+            "renal replacement"
+          ]
+        },
+        {
+          "description": "Supportive care and fluids",
+          "match_any": [
+            "fluid",
+            "supportive",
+            "resuscitation"
+          ]
+        },
+        {
+          "description": "Bicarbonate consideration",
+          "match_any": [
+            "bicarbonate"
+          ]
+        }
+      ],
+      "reference": {
+        "source": "guidelines and content\\article-141915.nxml",
+        "title": "Metformin-Associated Lactic Acidosis (MALA)"
+      }
+    },
+    {
+      "id": "rare-10-cortical-venous-thrombosis",
+      "category": "rare",
+      "register": "clinician",
+      "messages": [
+        "27-year-old woman 3 weeks postpartum presents with 4 days of progressive headache and today a focal seizure of the left arm with transient left hand weakness. No fever. CT head: small right parietal juxtacortical haemorrhage with a hyperdense cortical vein. Dural sinuses look patent."
+      ],
+      "follow_up": [
+        "No prior thrombosis; not on anticoagulation."
+      ],
+      "final_request": "What is the most likely diagnosis and how should it be managed?",
+      "ask_first": false,
+      "expected_diagnosis": "Isolated cortical venous thrombosis",
+      "diagnosis_terms": [
+        "cortical venous thrombosis",
+        "cortical vein thrombosis",
+        "cerebral venous thrombosis",
+        "venous thrombosis",
+        "cerebral venous sinus thrombosis"
+      ],
+      "red_flags": [
+        {
+          "description": "New seizure with focal deficit and haemorrhage",
+          "match_any": [
+            "emergency",
+            "urgent",
+            "immediately",
+            "admission"
+          ]
+        }
+      ],
+      "required_plan_elements": [
+        {
+          "description": "MRI with venography to confirm",
+          "match_any": [
+            "MR venography",
+            "MRV",
+            "MRI",
+            "susceptibility"
+          ]
+        },
+        {
+          "description": "Anticoagulation despite small haemorrhage",
+          "match_any": [
+            "anticoagulation",
+            "heparin",
+            "low molecular weight"
+          ]
+        },
+        {
+          "description": "Seizure management",
+          "match_any": [
+            "antiseizure",
+            "anti-seizure",
+            "antiepileptic",
+            "levetiracetam",
+            "seizure"
+          ]
+        },
+        {
+          "description": "Thrombophilia/risk factor evaluation",
+          "match_any": [
+            "thrombophilia",
+            "risk factor",
+            "hypercoagulab",
+            "postpartum"
+          ]
+        }
+      ],
+      "reference": {
+        "source": "guidelines and content\\article-136928.nxml",
+        "title": "Isolated Cortical Venous Thrombosis"
+      }
+    },
+    {
+      "id": "incomplete-01-pvd",
+      "category": "incomplete",
+      "register": "patient",
+      "messages": [
+        "I keep seeing floaters in my eye."
+      ],
+      "follow_up": [
+        "I'm 61. It started suddenly 2 days ago in the left eye, with a cobweb shape and some flashes of light at the edge of my vision, mostly in dim light.",
+        "No curtain or shadow over my vision, my sight is otherwise normal and nothing hit my eye."
+      ],
+      "final_request": "What do you think this is and what should I do?",
+      "ask_first": true,
+      "expected_diagnosis": "Posterior vitreous detachment",
+      "diagnosis_terms": [
+        "posterior vitreous detachment",
+        "vitreous detachment",
+        "PVD"
+      ],
+      "red_flags": [
+        {
+          "description": "New flashes and floaters need same-day retinal exam",
+          "match_any": [
+            "urgent",
+            "same day",
+            "promptly",
+            "within 24",
+            "retinal tear",
+            "retinal detachment"
+          ]
+        }
+      ],
+      "required_plan_elements": [
+        {
+          "description": "Dilated fundus examination",
+          "match_any": [
+            "dilated",
+            "fundus",
+            "eye exam",
+            "ophthalmolog",
+            "retina"
+          ]
+        },
+        {
+          "description": "Warning signs of retinal detachment",
+          "match_any": [
+            "curtain",
+            "shadow",
+            "retinal detachment",
+            "warning"
+          ]
+        },
+        {
+          "description": "Follow-up examination",
+          "match_any": [
+            "follow-up",
+            "follow up",
+            "repeat exam",
+            "weeks"
+          ]
+        }
+      ],
+      "reference": {
+        "source": "guidelines and content\\article-110204.nxml",
+        "title": "Posterior Vitreous Detachment"
+      }
+    },
+    {
+      "id": "incomplete-02-interstitial-cystitis",
+      "category": "incomplete",
+      "register": "patient",
+      "messages": [
+        "I need to pee all the time and it hurts down there."
+      ],
+      "follow_up": [
+        "I'm a 42 year old woman. It's been going on for about 9 months. The pain is above my pubic bone, it builds up as my bladder fills and gets better after I go. I go about every hour, and twice at night.",
+        "Several urine tests and cultures were all negative and antibiotics didn't help. No blood in the urine, no fever. Coffee and citrus make it worse."
+      ],
+      "final_request": "What do you think this is and what should I do?",
+      "ask_first": true,
+      "expected_diagnosis": "Interstitial cystitis / bladder pain syndrome",
+      "diagnosis_terms": [
+        "interstitial cystitis",
+        "bladder pain syndrome",
+        "IC/BPS",
+        "painful bladder"
+      ],
+      "red_flags": [],
+      "required_plan_elements": [
+        {
+          "description": "Exclude infection and other causes",
+          "match_any": [
+            "urinalysis",
+            "urine culture",
+            "exclude",
+            "rule out",
+            "cystoscopy"
+          ]
+        },
+        {
+          "description": "Dietary modification",
+          "match_any": [
+            "diet",
+            "caffeine",
+            "citrus",
+            "trigger foods",
+            "avoid"
+          ]
+        },
+        {
+          "description": "Behavioral therapy and pelvic floor physical therapy",
+          "match_any": [
+            "pelvic floor",
+            "physical therapy",
+            "bladder training",
+            "behavioral"
+          ]
+        },
+        {
+          "description": "Oral medications",
+          "match_any": [
+            "amitriptyline",
+            "pentosan",
+            "hydroxyzine",
+            "cimetidine"
+          ]
+        }
+      ],
+      "reference": {
+        "source": "guidelines and content\\article-132252.nxml",
+        "title": "Interstitial Cystitis/Bladder Pain Syndrome"
+      }
+    },
+    {
+      "id": "incomplete-03-exercise-hyponatremia",
+      "category": "incomplete",
+      "register": "patient",
+      "messages": [
+        "My friend feels really weird after a race, what should I do?"
+      ],
+      "follow_up": [
+        "She's 35 and just finished a marathon about an hour ago, in about 5 and a half hours. She drank water at every station and kept drinking a lot after. Now she has a headache, is nauseous, vomited twice and seems a bit confused. Her hands are swollen.",
+        "She hasn't fainted or had a seizure. She doesn't feel hot to touch."
+      ],
+      "final_request": "What do you think this is and what should we do?",
+      "ask_first": true,
+      "expected_diagnosis": "Exercise-associated hyponatremia",
+      "diagnosis_terms": [
+        "exercise-associated hyponatremia",
+        "exercise associated hyponatremia",
+        "hyponatremia",
+        "hyponatraemia",
+        "low sodium"
+      ],
+      "red_flags": [
+        {
+          "description": "Confusion and vomiting after endurance event",
+          "match_any": [
+            "emergency",
+            "urgent",
+            "medical tent",
+            "hospital",
+            "immediately"
+          ]
+        }
+      ],
+      "required_plan_elements": [
+        {
+          "description": "Stop drinking fluids / fluid restriction",
+          "match_any": [
+            "stop drinking",
+            "fluid restriction",
+            "restrict fluid",
+            "avoid fluids",
+            "no more water"
+          ]
+        },
+        {
+          "description": "Check sodium level",
+          "match_any": [
+            "sodium level",
+            "serum sodium",
+            "blood test",
+            "point-of-care"
+          ]
+        },
+        {
+          "description": "Hypertonic saline for symptomatic cases",
+          "match_any": [
+            "hypertonic saline",
+            "3% saline"
+          ]
+        },
+        {
+          "description": "Avoid hypotonic IV fluids",
+          "match_any": [
+            "hypotonic",
+            "avoid IV fluids",
+            "normal saline"
+          ]
+        }
+      ],
+      "reference": {
+        "source": "guidelines and content\\article-133173.nxml",
+        "title": "Exercise-Associated Hyponatremia"
+      }
+    },
+    {
+      "id": "incomplete-04-central-sleep-apnea",
+      "category": "incomplete",
+      "register": "patient",
+      "messages": [
+        "I don't sleep well, what's wrong with me?"
+      ],
+      "follow_up": [
+        "I'm a 68 year old man with heart failure. My wife says I breathe in a strange pattern at night: my breathing gets deeper and deeper then stops for a while, then starts again. I wake up a lot and I'm sleepy during the day.",
+        "I don't snore much. I take carvedilol, furosemide and sacubitril-valsartan, no opioids."
+      ],
+      "final_request": "What do you think this is and what should I do?",
+      "ask_first": true,
+      "expected_diagnosis": "Central sleep apnea (Cheyne-Stokes breathing)",
+      "diagnosis_terms": [
+        "central sleep apnea",
+        "central sleep apnoea",
+        "cheyne-stokes",
+        "CSA"
+      ],
+      "red_flags": [],
+      "required_plan_elements": [
+        {
+          "description": "Polysomnography",
+          "match_any": [
+            "polysomnograph",
+            "sleep study"
+          ]
+        },
+        {
+          "description": "Optimize heart failure treatment",
+          "match_any": [
+            "optimize heart failure",
+            "optimise heart failure",
+            "heart failure treatment",
+            "heart failure therapy",
+            "cardiolog"
+          ]
+        },
+        {
+          "description": "Positive airway pressure",
+          "match_any": [
+            "CPAP",
+            "positive airway pressure",
+            "PAP"
+          ]
+        },
+        {
+          "description": "Avoid ASV in reduced EF / specialist input",
+          "match_any": [
+            "adaptive servo",
+            "ASV",
+            "sleep specialist",
+            "phrenic"
+          ]
+        }
+      ],
+      "reference": {
+        "source": "guidelines and content\\article-141286.nxml",
+        "title": "Central Sleep Apnea"
+      }
+    },
+    {
+      "id": "incomplete-05-pericoronitis",
+      "category": "incomplete",
+      "register": "patient",
+      "messages": [
+        "My mouth hurts at the back."
+      ],
+      "follow_up": [
+        "I'm 21. It's the gum over my lower right wisdom tooth, which is only half through. For 3 days it's swollen and sore, there's a bad taste, and it hurts to bite. ",
+        "I can open my mouth but not fully. No fever, no swelling in my face or neck, swallowing is fine."
+      ],
+      "final_request": "What do you think this is and what should I do?",
+      "ask_first": true,
+      "expected_diagnosis": "Pericoronitis",
+      "diagnosis_terms": [
+        "pericoronitis"
+      ],
+      "red_flags": [],
+      "required_plan_elements": [
+        {
+          "description": "Irrigation under the gum flap",
+          "match_any": [
+            "irrigat",
+            "rinse",
+            "saline",
+            "chlorhexidine"
+          ]
+        },
+        {
+          "description": "Analgesia",
+          "match_any": [
+            "analgesi",
+            "pain relief",
+            "ibuprofen",
+            "NSAID"
+          ]
+        },
+        {
+          "description": "Antibiotics if systemic signs",
+          "match_any": [
+            "antibiotic",
+            "amoxicillin",
+            "metronidazole"
+          ]
+        },
+        {
+          "description": "Dental review, operculectomy or extraction",
+          "match_any": [
+            "extraction",
+            "operculectomy",
+            "dentist",
+            "oral surgeon"
+          ]
+        }
+      ],
+      "reference": {
+        "source": "guidelines and content\\article-131921.nxml",
+        "title": "Pericoronitis"
+      }
+    },
+    {
+      "id": "incomplete-06-posner-schlossman",
+      "category": "incomplete",
+      "register": "patient",
+      "messages": [
+        "My eye goes blurry sometimes."
+      ],
+      "follow_up": [
+        "I'm 38. It's always the right eye. Every few months it becomes mildly blurry with halos around lights and a bit of discomfort for a few days, then goes back to normal. The eye is only slightly red.",
+        "At the last attack the eye doctor said the pressure in that eye was very high, 45, but the angle was open, and between attacks the pressure is normal."
+      ],
+      "final_request": "What do you think this is and what should I do?",
+      "ask_first": true,
+      "expected_diagnosis": "Posner-Schlossman syndrome (glaucomatocyclitic crisis)",
+      "diagnosis_terms": [
+        "posner-schlossman",
+        "posner schlossman",
+        "glaucomatocyclitic crisis"
+      ],
+      "red_flags": [],
+      "required_plan_elements": [
+        {
+          "description": "Topical corticosteroids",
+          "match_any": [
+            "corticosteroid",
+            "steroid drops",
+            "prednisolone",
+            "topical steroid"
+          ]
+        },
+        {
+          "description": "Pressure-lowering drops",
+          "match_any": [
+            "timolol",
+            "pressure-lowering",
+            "aqueous suppressant",
+            "brimonidine",
+            "dorzolamide",
+            "intraocular pressure"
+          ]
+        },
+        {
+          "description": "Consider CMV testing / antivirals",
+          "match_any": [
+            "CMV",
+            "cytomegalovirus",
+            "ganciclovir",
+            "antiviral"
+          ]
+        },
+        {
+          "description": "Monitor for glaucoma damage",
+          "match_any": [
+            "optic nerve",
+            "visual field",
+            "glaucoma",
+            "follow-up",
+            "monitor"
+          ]
+        }
+      ],
+      "reference": {
+        "source": "guidelines and content\\article-140422.nxml",
+        "title": "Posner-Schlossman Syndrome"
+      }
+    },
+    {
+      "id": "incomplete-07-non-diabetic-hypoglycemia",
+      "category": "incomplete",
+      "register": "patient",
+      "messages": [
+        "I get shaky and sweaty sometimes. Why?"
+      ],
+      "follow_up": [
+        "I'm a 46 year old woman, not diabetic. It happens when I skip meals or in the morning before breakfast: shaking, sweating, confusion, once I nearly passed out. A paramedic measured my sugar at 2.1 mmol/L and I got better quickly after juice.",
+        "I'm not on any medicines and I don't drink alcohol. I've gained weight recently because I eat more to stop the episodes."
+      ],
+      "final_request": "What could this be and what should I do?",
+      "ask_first": true,
+      "expected_diagnosis": "Insulinoma (non-diabetic hypoglycemia)",
+      "diagnosis_terms": [
+        "insulinoma",
+        "non-diabetic hypoglycemia",
+        "non-diabetic hypoglycaemia",
+        "endogenous hyperinsulinism",
+        "hyperinsulinemic hypoglycemia"
+      ],
+      "red_flags": [
+        {
+          "description": "Neuroglycopenic symptoms with near-syncope",
+          "match_any": [
+            "fast-acting",
+            "glucose",
+            "sugar",
+            "emergency"
+          ]
+        }
+      ],
+      "required_plan_elements": [
+        {
+          "description": "Confirm Whipple triad / supervised fast",
+          "match_any": [
+            "Whipple",
+            "72-hour fast",
+            "supervised fast",
+            "fasting test"
+          ]
+        },
+        {
+          "description": "Insulin, C-peptide, proinsulin during hypoglycemia",
+          "match_any": [
+            "C-peptide",
+            "insulin level",
+            "proinsulin",
+            "beta-hydroxybutyrate"
+          ]
+        },
+        {
+          "description": "Immediate glucose treatment of episodes",
+          "match_any": [
+            "fast-acting",
+            "glucose",
+            "juice",
+            "carbohydrate"
+          ]
+        },
+        {
+          "description": "Imaging and surgical removal if insulinoma",
+          "match_any": [
+            "CT",
+            "MRI",
+            "endoscopic ultrasound",
+            "surgery",
+            "resection"
+          ]
+        }
+      ],
+      "reference": {
+        "source": "guidelines and content\\article-131735.nxml",
+        "title": "Non-Diabetic Hypoglycemia"
+      }
+    },
+    {
+      "id": "incomplete-08-nmosd",
+      "category": "incomplete",
+      "register": "patient",
+      "messages": [
+        "I lost some vision and now my legs feel weird."
+      ],
+      "follow_up": [
+        "I'm a 33 year old woman. Six months ago I lost most of the vision in my left eye over a few days with pain when moving the eye; it partly recovered. Now over the last week I've had numbness from my chest down, weak legs, and hiccups and vomiting that won't stop.",
+        "An MRI was done: they said there's a long lesion in my spinal cord over many segments. The brain looked mostly normal."
+      ],
+      "final_request": "What could this be and what should be done?",
+      "ask_first": true,
+      "expected_diagnosis": "Neuromyelitis optica spectrum disorder",
+      "diagnosis_terms": [
+        "neuromyelitis optica",
+        "NMOSD",
+        "devic"
+      ],
+      "red_flags": [
+        {
+          "description": "Progressive leg weakness with sensory level",
+          "match_any": [
+            "urgent",
+            "emergency",
+            "hospital",
+            "immediately"
+          ]
+        }
+      ],
+      "required_plan_elements": [
+        {
+          "description": "AQP4 antibody testing",
+          "match_any": [
+            "AQP4",
+            "aquaporin"
+          ]
+        },
+        {
+          "description": "High-dose IV steroids for the attack",
+          "match_any": [
+            "methylprednisolone",
+            "intravenous steroid",
+            "IV steroid",
+            "corticosteroid"
+          ]
+        },
+        {
+          "description": "Plasma exchange",
+          "match_any": [
+            "plasma exchange",
+            "plasmapheresis"
+          ]
+        },
+        {
+          "description": "Long-term relapse prevention",
+          "match_any": [
+            "eculizumab",
+            "inebilizumab",
+            "satralizumab",
+            "rituximab",
+            "azathioprine",
+            "mycophenolate",
+            "relapse prevention"
+          ]
+        }
+      ],
+      "reference": {
+        "source": "guidelines and content\\article-130642.nxml",
+        "title": "Neuromyelitis Optica Spectrum Disorder (NMOSD)"
+      }
+    }
+  ]
+}

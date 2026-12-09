@@ -1,10 +1,16 @@
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, StringConstraints
+
+# Shared rule for every endpoint that takes a question: trimmed, never blank.
+QuestionText = Annotated[
+	str,
+	StringConstraints(strip_whitespace=True, min_length=1, max_length=2000),
+]
 
 
 class QuestionRequest(BaseModel):
-	question: str = Field(min_length=1, max_length=2000)
+	question: QuestionText
 	limit: int = Field(default=5, ge=1, le=10)
 
 
@@ -29,7 +35,8 @@ class AnswerResponse(BaseModel):
 
 
 class CreateConversationRequest(BaseModel):
-	title: str = Field(default="New chat", min_length=1, max_length=120)
+	# Omitted, blank or "New chat" means the title follows the first question.
+	title: str | None = Field(default=None, max_length=120)
 
 
 class ConversationSummary(BaseModel):
@@ -40,7 +47,7 @@ class ConversationSummary(BaseModel):
 
 
 class ConversationMessageRequest(BaseModel):
-	question: str = Field(min_length=1, max_length=2000)
+	question: QuestionText
 	limit: int = Field(default=5, ge=1, le=10)
 	include_sources: bool = False
 

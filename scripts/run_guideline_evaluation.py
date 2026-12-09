@@ -3,14 +3,14 @@ import json
 import sys
 from datetime import datetime
 from pathlib import Path
-from urllib.error import HTTPError
-from urllib.request import Request, urlopen
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
 	sys.path.insert(0, str(PROJECT_ROOT))
 
-from config.settings import GENERATION_MODEL, OLLAMA_BASE_URL
+from config.settings import GENERATION_MODEL
+from src.evaluation.case_requests import request_case_json
+from src.evaluation.topics import CLINICAL_TOPIC_AREAS
 from src.evaluation.benchmark import (
 	EvaluationCase,
 	build_report,
@@ -21,18 +21,7 @@ from src.rag.retriever import GuidelinePassage, retrieve_guidelines
 
 
 EVALUATION_JURISDICTION = "UNSPECIFIED"
-TOPIC_AREAS = (
-	("Cardiovascular", "cardiovascular heart disease diagnosis management"),
-	("Respiratory", "respiratory lung disease diagnosis management"),
-	("Infectious disease", "infectious diseases diagnosis management"),
-	("Endocrine", "endocrine diabetes metabolic disease diagnosis management"),
-	("Gastrointestinal", "gastrointestinal digestive disease diagnosis management"),
-	("Neurology", "neurological nervous system disease diagnosis management"),
-	("Renal and urinary", "renal kidney urinary disease diagnosis management"),
-	("Hematology", "hematology blood disorders diagnosis management"),
-	("Musculoskeletal", "musculoskeletal rheumatology disease diagnosis management"),
-	("Dermatology", "dermatology skin disease diagnosis management"),
-)
+TOPIC_AREAS = CLINICAL_TOPIC_AREAS[:10]
 
 CASE_GENERATION_PROMPT = """Create draft, entirely fictional clinical reasoning benchmark cases using
 only the provided medical-reference excerpts. Do not copy an existing real patient story or include
@@ -67,42 +56,7 @@ def _request_case(
 		"numbers as supporting evidence. Do not include the expected answer in the case "
 		f"or question.\n\nMedical-reference excerpts:\n{excerpts}"
 	)
-	body = json.dumps(
-		{
-			"model": GENERATION_MODEL,
-			"stream": False,
-			"format": "json",
-			"messages": [
-				{"role": "system", "content": CASE_GENERATION_PROMPT},
-				{"role": "user", "content": user_prompt},
-			],
-		}
-	).encode("utf-8")
-	request = Request(
-		f"{OLLAMA_BASE_URL}/api/chat",
-		data=body,
-		headers={"Content-Type": "application/json"},
-		method="POST",
-	)
-	try:
-		with urlopen(request, timeout=180) as response:
-			result = json.loads(response.read().decode("utf-8"))
-	except HTTPError as exc:
-		detail = exc.read(1000).decode("utf-8", errors="replace").strip()
-		raise RuntimeError(
-			f"Ollama failed to generate the {topic_area} case "
-			f"(HTTP {exc.code}): {detail or exc.reason}"
-		) from exc
-	message = result.get("message") if isinstance(result, dict) else None
-	content = message.get("content") if isinstance(message, dict) else None
-	if not isinstance(content, str) or not content.strip():
-		raise RuntimeError(f"Ollama returned an empty {topic_area} case response.")
-	try:
-		data = json.loads(content)
-	except json.JSONDecodeError as exc:
-		raise RuntimeError(
-			f"Model did not return valid JSON for {topic_area}: {exc}"
-		) from exc
+	data = request_case_json(CASE_GENERATION_PROMPT, user_prompt, topic_area)
 	if not isinstance(data, dict) or not isinstance(data.get("cases"), list):
 		raise RuntimeError('Model response must be JSON with a "cases" array.')
 	if len(data["cases"]) != 1 or not isinstance(data["cases"][0], dict):

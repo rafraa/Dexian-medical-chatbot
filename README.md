@@ -38,6 +38,40 @@ Ollama keeps the generation and embedding models loaded for up to 10 minutes aft
 their last request by default, reducing cold-start delays at the cost of using memory
 while they remain loaded. Set `OLLAMA_KEEP_ALIVE` in `.env` to change this duration.
 
+### How a chat turn works
+
+Each chat message goes through a short clinical pipeline (`src/clinical/`):
+
+1. **Intake**: one JSON call reads the conversation and records what is known about
+   the patient, which red flags are present, and what critical details are missing.
+   It then decides to **ask**, **answer**, or treat the turn as **urgent**.
+2. **Ask**: the reply is only 1–3 targeted questions, with no search or claims. After two
+   question turns in a row, the assistant always answers and states its assumptions.
+3. **Urgent**: when red flags are present, the reply starts with a line beginning
+   `Urgent:` that says what to do now. The answer follows.
+4. **Answer**: for a personal case, a reasoning call ranks a differential that includes
+   rare and can't-miss conditions. The index is then searched for the case summary, each
+   leading diagnosis, and the management of the top two, giving up to 12 passages. For
+   treatment requests the answer uses fixed plan sections. Any section the references
+   don't cover says so explicitly.
+
+If a step returns unusable output, the turn falls back to the single-step answer used
+before. An unreachable Ollama still returns HTTP 503. `/api/ask` is unchanged.
+
+Each step can use its own local model. All four default to `GENERATION_MODEL`:
+
+| Setting | Step | Notes |
+|---|---|---|
+| `INTAKE_MODEL` | intake JSON every turn | small and fast is fine (e.g. `qwen3:4b`) |
+| `REASONING_MODEL` | differential (thinking on) | the most capable model that fits |
+| `ANSWER_MODEL` | final answer and plan | |
+| `JUDGE_MODEL` | benchmark unsupported-claim judge | keep fixed across comparisons |
+
+`LLM_TEMPERATURE` and `LLM_SEED` (blank by default) set the sampling for every call. On an
+8 GB GPU, `qwen3:8b` and `qwen3:4b` fit in VRAM. A 14B model offloads partly to the CPU
+and is slower. Larger mixture-of-experts models need more memory than 16 GB of RAM allows.
+Measure any model change with the clinical benchmark below.
+
 Keep that terminal open. In a browser, visit <http://127.0.0.1:8000/> to use the
 chat app. Start a new chat, select an older chat to reopen it, or use × to delete a
 chat. Select **Show sources for this answer** when you want citations. The Swagger
@@ -93,6 +127,14 @@ Supported formats are PDF, TXT, Markdown, NXML, XML, HTML, and HTM. The jurisdic
 must be `EG`, `EU`, or `US`. Indexing calls the configured Ollama embedding model
 and writes vectors and passage metadata to local Qdrant.
 
+Re-indexing a file replaces all of its previous chunks, so it is safe to run again
+after a file changes. Stop the API server first: local Qdrant allows only one process
+to open the index at a time.
+
+> **Re-index XML/NXML sources** indexed before the reading-order fix
+> (`specs/001-codebase-hardening`). Older chunks may have sentences split around
+> inline markup, e.g. a drug name separated from its dose.
+
 Search without starting the API:
 
 ```powershell
@@ -138,6 +180,26 @@ Search now retrieves a wider candidate set and returns at most one passage per
 source document, helping prevent several neighboring chunks from the same
 document from crowding out other sources. It may return fewer passages than
 requested when fewer distinct sources match.
+
+## Clinical benchmark
+
+The fixed benchmark in `evaluation/cases/clinical-v1.json` has 30 cases: 12 common,
+10 rare and 8 deliberately incomplete. It measures questioning, top-3 diagnosis,
+plan completeness, unsupported claims and missed red flags. Stop the API server first,
+because the local vector store allows only one process at a time:
+
+```powershell
+python scripts/run_clinical_benchmark.py --pipeline baseline   # single-step behaviour
+python scripts/run_clinical_benchmark.py --pipeline clinical   # current pipeline
+python scripts/run_clinical_benchmark.py --only rare-01-brash,incomplete-01-pvd
+```
+
+Each run uses temperature 0 and a fixed seed (override these with `LLM_TEMPERATURE` and
+`LLM_SEED`). A simulated patient answers questions from each case's follow-up details,
+then replies "I don't know.". Reports are written to
+`evaluation/reports/clinical-<pipeline>-<timestamp>.md` and `.json`, with per-category
+aggregates, the models used and every transcript. The cases were drafted without
+clinician review, so treat the scores as relative comparisons between runs.
 
 ## Guideline case evaluation
 

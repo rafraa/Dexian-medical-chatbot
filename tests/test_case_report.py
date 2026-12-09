@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 
 import scripts.generate_case_report as case_report
+import src.llm.ollama as ollama
 from src.rag.retriever import GuidelinePassage
 
 
@@ -44,7 +45,7 @@ def test_request_case_parses_case_without_answer_key(monkeypatch) -> None:
 		def read(self):
 			return json.dumps(response_data).encode("utf-8")
 
-	monkeypatch.setattr(case_report, "urlopen", lambda *_args, **_kwargs: MockResponse())
+	monkeypatch.setattr(ollama, "urlopen", lambda *_args, **_kwargs: MockResponse())
 
 	case = case_report._request_case("Cardiovascular", [sample_passage()])
 
@@ -89,7 +90,7 @@ def test_request_case_accepts_direct_or_single_case_array_response(
 		def read(self):
 			return json.dumps(response_data).encode("utf-8")
 
-	monkeypatch.setattr(case_report, "urlopen", lambda *_args, **_kwargs: MockResponse())
+	monkeypatch.setattr(ollama, "urlopen", lambda *_args, **_kwargs: MockResponse())
 
 	case = case_report._request_case("Cardiovascular", [sample_passage()])
 
@@ -119,7 +120,7 @@ def test_request_case_fills_missing_area_and_topic(monkeypatch) -> None:
 		def read(self):
 			return json.dumps(response_data).encode("utf-8")
 
-	monkeypatch.setattr(case_report, "urlopen", lambda *_args, **_kwargs: MockResponse())
+	monkeypatch.setattr(ollama, "urlopen", lambda *_args, **_kwargs: MockResponse())
 
 	case = case_report._request_case("Respiratory", [sample_passage()])
 
@@ -157,7 +158,7 @@ def test_request_case_rejects_wrong_topic_area(monkeypatch) -> None:
 		def read(self):
 			return json.dumps(response_data).encode("utf-8")
 
-	monkeypatch.setattr(case_report, "urlopen", lambda *_args, **_kwargs: MockResponse())
+	monkeypatch.setattr(ollama, "urlopen", lambda *_args, **_kwargs: MockResponse())
 
 	with pytest.raises(RuntimeError, match="does not match"):
 		case_report._request_case("Cardiovascular", [sample_passage()])

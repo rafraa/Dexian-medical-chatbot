@@ -3,84 +3,20 @@ import json
 import sys
 from datetime import datetime
 from pathlib import Path
-from urllib.error import HTTPError
-from urllib.request import Request, urlopen
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
 	sys.path.insert(0, str(PROJECT_ROOT))
 
-from config.settings import GENERATION_MODEL, OLLAMA_BASE_URL
+from config.settings import GENERATION_MODEL
+from src.evaluation.case_requests import request_case_json
+from src.evaluation.topics import CLINICAL_TOPIC_AREAS
 from src.rag.generator import generate_grounded_answer
 from src.rag.retriever import GuidelinePassage, retrieve_guidelines
 
 
 MAX_CASES = 1000
-TOPIC_AREAS = (
-	("Cardiovascular", "cardiovascular heart disease diagnosis management"),
-	("Respiratory", "respiratory lung disease diagnosis management"),
-	("Infectious disease", "infectious diseases diagnosis management"),
-	("Endocrine", "endocrine diabetes metabolic disease diagnosis management"),
-	("Gastrointestinal", "gastrointestinal digestive disease diagnosis management"),
-	("Neurology", "neurological nervous system disease diagnosis management"),
-	("Renal and urinary", "renal kidney urinary disease diagnosis management"),
-	("Hematology", "hematology blood disorders diagnosis management"),
-	("Musculoskeletal", "musculoskeletal rheumatology disease diagnosis management"),
-	("Dermatology", "dermatology skin disease diagnosis management"),
-	("Allergy and immunology", "allergy immunology immune disorders diagnosis management"),
-	("Anesthesiology", "anesthesiology perioperative anesthesia pain management"),
-	("Critical care", "critical care intensive care diagnosis management"),
-	("Emergency medicine", "emergency medicine acute illness injury management"),
-	("Family medicine", "family medicine primary care prevention diagnosis management"),
-	("Internal medicine", "internal medicine adult diagnosis management"),
-	("Medical genetics", "medical genetics inherited disorders diagnosis management"),
-	("Nuclear medicine", "nuclear medicine imaging diagnosis management"),
-	("Occupational medicine", "occupational medicine workplace health injury management"),
-	("Pathology", "pathology laboratory diagnosis disease management"),
-	("Pediatrics", "pediatrics childhood diagnosis management"),
-	("Physical medicine and rehabilitation", "physical medicine rehabilitation disability recovery"),
-	("Preventive medicine and public health", "preventive medicine public health screening prevention"),
-	("Psychiatry", "psychiatry mental health diagnosis treatment"),
-	("Radiology", "radiology imaging diagnosis management"),
-	("Rheumatology", "rheumatology autoimmune inflammatory joint disease"),
-	("Sleep medicine", "sleep medicine sleep disorders diagnosis management"),
-	("Sports medicine", "sports medicine exercise injury diagnosis management"),
-	("Surgery", "general surgery surgical conditions diagnosis management"),
-	("Urology", "urology urinary bladder prostate disorders management"),
-	("Obstetrics and gynecology", "obstetrics gynecology pregnancy reproductive health"),
-	("Maternal-fetal medicine", "maternal fetal medicine high risk pregnancy management"),
-	("Reproductive endocrinology and infertility", "reproductive endocrinology infertility fertility treatment"),
-	("Neonatology", "neonatology newborn premature infant care"),
-	("Adolescent medicine", "adolescent medicine teen health diagnosis management"),
-	("Geriatrics", "geriatrics older adults frailty diagnosis management"),
-	("Cardiology", "cardiology heart rhythm heart failure cardiovascular treatment"),
-	("Cardiothoracic surgery", "cardiothoracic surgery heart lung surgical care"),
-	("Vascular surgery", "vascular surgery arterial venous disease management"),
-	("Pulmonology", "pulmonology lung respiratory disease diagnosis management"),
-	("Hepatology", "hepatology liver disease diagnosis treatment"),
-	("Gastroenterology", "gastroenterology digestive bowel disease management"),
-	("Nephrology", "nephrology kidney disease dialysis diagnosis management"),
-	("Medical oncology", "medical oncology cancer diagnosis systemic treatment"),
-	("Radiation oncology", "radiation oncology cancer radiotherapy management"),
-	("Surgical oncology", "surgical oncology cancer surgery management"),
-	("Palliative care", "palliative care symptom management serious illness"),
-	("Pain medicine", "pain medicine chronic acute pain diagnosis management"),
-	("Addiction medicine", "addiction medicine substance use disorder treatment"),
-	("Child and adolescent psychiatry", "child adolescent psychiatry behavioral mental health"),
-	("Ophthalmology", "ophthalmology eye vision disease diagnosis management"),
-	("Otolaryngology", "otolaryngology ear nose throat head neck disorders"),
-	("Neurosurgery", "neurosurgery brain spine neurological surgical care"),
-	("Orthopedic surgery", "orthopedic surgery bone joint injury management"),
-	("Plastic surgery", "plastic reconstructive surgery wound burn care"),
-	("Colorectal surgery", "colorectal surgery colon rectal disease management"),
-	("Transplant medicine", "transplant medicine organ transplant complications management"),
-	("Infectious diseases and HIV medicine", "infectious disease HIV antimicrobial treatment"),
-	("Clinical pharmacology and toxicology", "clinical pharmacology medication safety toxicology poisoning"),
-	("Wound care", "wound care ulcers pressure injury burns management"),
-	("Dentistry and oral medicine", "oral medicine dentistry dental conditions management"),
-	("Osteopathic medicine", "osteopathic medicine primary care diagnosis management"),
-	("Hematology-oncology", "hematology oncology blood cancer diagnosis treatment"),
-)
+TOPIC_AREAS = CLINICAL_TOPIC_AREAS
 
 CASE_GENERATION_PROMPT = """Create one draft, entirely fictional clinical case for review by a
 physician. Use only the supplied medical-reference excerpts as clinical support. Do not copy an existing
@@ -106,43 +42,7 @@ def _request_case(
 		f"Set topic_area to exactly {json.dumps(topic_area)}.\n\n"
 		f"Guideline excerpts:\n{excerpts}"
 	)
-	body = json.dumps(
-		{
-			"model": GENERATION_MODEL,
-			"stream": False,
-			"format": "json",
-			"messages": [
-				{"role": "system", "content": CASE_GENERATION_PROMPT},
-				{"role": "user", "content": user_prompt},
-			],
-		}
-	).encode("utf-8")
-	request = Request(
-		f"{OLLAMA_BASE_URL}/api/chat",
-		data=body,
-		headers={"Content-Type": "application/json"},
-		method="POST",
-	)
-	try:
-		with urlopen(request, timeout=180) as response:
-			result = json.loads(response.read().decode("utf-8"))
-	except HTTPError as exc:
-		detail = exc.read(1000).decode("utf-8", errors="replace").strip()
-		raise RuntimeError(
-			f"Ollama failed to generate the {topic_area} case "
-			f"(HTTP {exc.code}): {detail or exc.reason}"
-		) from exc
-
-	message = result.get("message") if isinstance(result, dict) else None
-	content = message.get("content") if isinstance(message, dict) else None
-	if not isinstance(content, str) or not content.strip():
-		raise RuntimeError(f"Ollama returned an empty {topic_area} case response.")
-	try:
-		data = json.loads(content)
-	except json.JSONDecodeError as exc:
-		raise RuntimeError(
-			f"Model did not return valid JSON for {topic_area}: {exc}"
-		) from exc
+	data = request_case_json(CASE_GENERATION_PROMPT, user_prompt, topic_area)
 	required = ("case", "question")
 	case: object = None
 	if isinstance(data, dict):

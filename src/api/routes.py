@@ -1,3 +1,4 @@
+from functools import cache
 from typing import Any
 
 from fastapi import APIRouter, HTTPException, Response, status
@@ -14,47 +15,69 @@ from src.api.schemas import (
 	QuestionRequest,
 	SourceCitation,
 )
-from src.conversations.context import build_retrieval_query, prepare_conversation_context
+from src.clinical.pipeline import NO_PASSAGES_ANSWER, TurnResult, answer_turn
+from src.conversations.context import ConversationContext, prepare_conversation_context
 from src.conversations.store import ConversationStore
-from src.rag.generator import generate_grounded_answer, summarize_conversation
-from src.rag.retriever import retrieve_guidelines
+from src.rag.generator import generate_grounded_answer
+from src.rag.retriever import GuidelinePassage, retrieve_guidelines
 
+__all__ = ["NO_PASSAGES_ANSWER", "router"]
 
 router = APIRouter(prefix="/api")
 
 
+@cache
 def get_conversation_store() -> ConversationStore:
+	"""One store per process, so the schema check runs once rather than per request."""
 	return ConversationStore(CHAT_DB_PATH)
+
+
+def _build_sources(passages: list[GuidelinePassage]) -> list[SourceCitation]:
+	return [
+		SourceCitation(id=f"S{index}", **passage)
+		for index, passage in enumerate(passages, start=1)
+	]
+
+
+def _answer_turn(
+	question: str,
+	context: ConversationContext,
+	request: ConversationMessageRequest,
+) -> TurnResult:
+	"""Run one turn through the clinical pipeline (intake → ask / urgent / answer)."""
+	return answer_turn(
+		question,
+		context,
+		include_sources=request.include_sources,
+		limit=request.limit,
+	)
+
+
+def _turn_response(result: dict[str, dict[str, Any]]) -> ConversationTurnResponse:
+	return ConversationTurnResponse(
+		conversation=ConversationSummary(**result["conversation"]),
+		user_message=ConversationMessage(**result["user_message"]),
+		assistant_message=ConversationMessage(**result["assistant_message"]),
+	)
+
+
+def _store_arguments(turn: TurnResult, request: ConversationMessageRequest) -> dict[str, Any]:
+	return {
+		"answer": turn.answer,
+		"sources": [source.model_dump() for source in _build_sources(turn.passages)],
+		"sources_visible": request.include_sources,
+		"context_summary": turn.summary,
+		"summarized_through_message_id": turn.summarized_through_message_id,
+	}
 
 
 @router.post("/ask", response_model=AnswerResponse)
 def ask_question(request: QuestionRequest) -> AnswerResponse:
-	if not request.question.strip():
-		raise HTTPException(status_code=422, detail="Question must not be blank.")
-
-	passages = retrieve_guidelines(
-		request.question.strip(),
-		limit=request.limit,
-	)
-	sources = [
-		SourceCitation(id=f"S{index}", **passage)
-		for index, passage in enumerate(passages, start=1)
-	]
+	passages = retrieve_guidelines(request.question, limit=request.limit)
 	if not passages:
-		return AnswerResponse(
-			answer=(
-				"No relevant indexed medical-reference passages were found, so I can't provide "
-				"a source-grounded answer."
-			),
-			sources=[],
-		)
-
-	answer = generate_grounded_answer(
-		request.question.strip(),
-		passages,
-		include_sources=True,
-	)
-	return AnswerResponse(answer=answer, sources=sources)
+		return AnswerResponse(answer=NO_PASSAGES_ANSWER, sources=[])
+	answer = generate_grounded_answer(request.question, passages, include_sources=True)
+	return AnswerResponse(answer=answer, sources=_build_sources(passages))
 
 
 @router.post(
@@ -71,10 +94,9 @@ def create_conversation(
 
 @router.get("/conversations", response_model=list[ConversationSummary])
 def list_conversations() -> list[ConversationSummary]:
-	store = get_conversation_store()
 	return [
 		ConversationSummary(**conversation)
-		for conversation in store.list_conversations()
+		for conversation in get_conversation_store().list_conversations()
 	]
 
 
@@ -118,73 +140,21 @@ def send_conversation_message(
 	if state is None:
 		raise HTTPException(status_code=404, detail="Conversation not found.")
 
-	question = request.question.strip()
 	context = prepare_conversation_context(
 		state["messages"],
 		state["summary"],
 		state["summarized_through_message_id"],
 	)
-	summary = context["summary"]
-	if context["older_messages"]:
-		summary = summarize_conversation(summary, context["older_messages"])
-
-	retrieval_query = build_retrieval_query(
-		question,
-		summary,
-		context["history"],
-	)
-	passages = retrieve_guidelines(
-		retrieval_query,
-		limit=request.limit,
-	)
-	sources = [
-		SourceCitation(id=f"S{index}", **passage)
-		for index, passage in enumerate(passages, start=1)
-	]
-	if passages:
-		answer = generate_grounded_answer(
-			question,
-			passages,
-			history=context["history"],
-			conversation_summary=summary,
-			include_sources=request.include_sources,
-		)
-	else:
-		answer = (
-			"I couldn't find a relevant passage in the indexed medical references, so I can't "
-			"give a source-grounded answer. Could you add a little more detail?"
-		)
-
+	turn = _answer_turn(request.question, context, request)
 	try:
-		messages: dict[str, dict[str, Any]] = store.append_exchange(
+		result = store.append_exchange(
 			conversation_id=conversation_id,
-			question=question,
-			answer=answer,
-			sources=[source.model_dump() for source in sources],
-			sources_visible=request.include_sources,
-			context_summary=summary,
-			summarized_through_message_id=context[
-				"summarized_through_message_id"
-			],
+			question=request.question,
+			**_store_arguments(turn, request),
 		)
 	except KeyError as exc:
 		raise HTTPException(status_code=404, detail="Conversation not found.") from exc
-
-	if not request.include_sources:
-		messages["assistant_message"]["sources"] = []
-	updated = store.get_conversation(conversation_id)
-	if updated is None:
-		raise HTTPException(status_code=404, detail="Conversation not found.")
-	return ConversationTurnResponse(
-		conversation=ConversationSummary(
-			id=updated["id"],
-			title=updated["title"],
-			created_at=updated["created_at"],
-			updated_at=updated["updated_at"],
-		),
-		user_message=ConversationMessage(**messages["user_message"]),
-		assistant_message=ConversationMessage(**messages["assistant_message"]),
-	)
+	return _turn_response(result)
 
 
 @router.post(
@@ -208,72 +178,19 @@ def edit_conversation_message(
 	if target is None or target["role"] != "user":
 		raise HTTPException(status_code=404, detail="User message not found.")
 
-	question = request.question.strip()
-	if not question:
-		raise HTTPException(status_code=422, detail="Question must not be blank.")
+	# Rebuild context from scratch: the stored summary may include turns being replaced.
 	previous_messages = [
 		message for message in state["messages"] if message["id"] < message_id
 	]
 	context = prepare_conversation_context(previous_messages, "", 0)
-	summary = context["summary"]
-	if context["older_messages"]:
-		summary = summarize_conversation(summary, context["older_messages"])
-
-	retrieval_query = build_retrieval_query(
-		question,
-		summary,
-		context["history"],
-	)
-	passages = retrieve_guidelines(
-		retrieval_query,
-		limit=request.limit,
-	)
-	sources = [
-		SourceCitation(id=f"S{index}", **passage)
-		for index, passage in enumerate(passages, start=1)
-	]
-	if passages:
-		answer = generate_grounded_answer(
-			question,
-			passages,
-			history=context["history"],
-			conversation_summary=summary,
-			include_sources=request.include_sources,
-		)
-	else:
-		answer = (
-			"I couldn't find a relevant passage in the indexed medical references, so I can't "
-			"give a source-grounded answer. Could you add a little more detail?"
-		)
-
+	turn = _answer_turn(request.question, context, request)
 	try:
-		messages = store.replace_exchange(
+		result = store.replace_exchange(
 			conversation_id=conversation_id,
 			message_id=message_id,
-			question=question,
-			answer=answer,
-			sources=[source.model_dump() for source in sources],
-			sources_visible=request.include_sources,
-			context_summary=summary,
-			summarized_through_message_id=context[
-				"summarized_through_message_id"
-			],
+			question=request.question,
+			**_store_arguments(turn, request),
 		)
 	except KeyError as exc:
 		raise HTTPException(status_code=404, detail="User message not found.") from exc
-
-	if not request.include_sources:
-		messages["assistant_message"]["sources"] = []
-	updated = store.get_conversation(conversation_id)
-	if updated is None:
-		raise HTTPException(status_code=404, detail="Conversation not found.")
-	return ConversationTurnResponse(
-		conversation=ConversationSummary(
-			id=updated["id"],
-			title=updated["title"],
-			created_at=updated["created_at"],
-			updated_at=updated["updated_at"],
-		),
-		user_message=ConversationMessage(**messages["user_message"]),
-		assistant_message=ConversationMessage(**messages["assistant_message"]),
-	)
+	return _turn_response(result)

@@ -89,3 +89,93 @@ def test_retrieve_guidelines_rejects_missing_citation_metadata(monkeypatch) -> N
 
 	with pytest.raises(RuntimeError, match="missing citation metadata"):
 		retriever.retrieve_guidelines("question")
+
+@pytest.mark.parametrize(
+	"source",
+	["guidelines/cardio/heart failure.pdf", "guidelines\cardio\heart failure.pdf"],
+)
+def test_fallback_title_is_file_name_for_any_path_style(monkeypatch, source) -> None:
+	monkeypatch.setattr(
+		retriever,
+		"search_chunks",
+		lambda *_args, **_kwargs: [
+			{
+				"score": 0.5,
+				"payload": {"text": "Text", "source": source, "page": 1, "jurisdiction": "US"},
+			}
+		],
+	)
+
+	passages = retriever.retrieve_guidelines("question")
+
+	assert passages[0]["title"] == "heart failure.pdf"
+
+
+def _case_passage(source: str, text: str = "text") -> dict:
+	return {"text": text, "source": source, "page": 1, "jurisdiction": "US", "score": 0.5}
+
+
+def _fake_case_search(monkeypatch, results: dict) -> list:
+	calls = []
+
+	def retrieve(query, limit):
+		calls.append((query, limit))
+		return results.get(query, [])[:limit]
+
+	monkeypatch.setattr(retriever, "retrieve_guidelines", retrieve)
+	return calls
+
+
+def test_retrieve_for_case_issues_summary_name_and_management_queries(monkeypatch) -> None:
+	calls = _fake_case_search(monkeypatch, {})
+	names = ["A", "B", "C", "D", "E"]
+
+	retriever.retrieve_for_case("case summary", names, 12)
+
+	assert calls == [
+		("case summary", retriever.CASE_SUMMARY_LIMIT),
+		("A", retriever.DIAGNOSIS_LIMIT),
+		("B", retriever.DIAGNOSIS_LIMIT),
+		("C", retriever.DIAGNOSIS_LIMIT),
+		("D", retriever.DIAGNOSIS_LIMIT),
+		("A treatment management", retriever.MANAGEMENT_LIMIT),
+		("B treatment management", retriever.MANAGEMENT_LIMIT),
+	]
+
+
+def test_retrieve_for_case_dedupes_and_round_robins(monkeypatch) -> None:
+	shared = _case_passage("s.nxml", "shared")
+	_fake_case_search(
+		monkeypatch,
+		{
+			"summary": [shared, _case_passage("s2.nxml")],
+			"Rare dx": [shared, _case_passage("rare.nxml")],
+		},
+	)
+
+	passages = retriever.retrieve_for_case("summary", ["Rare dx"], 12)
+
+	assert [passage["source"] for passage in passages] == ["s.nxml", "s2.nxml", "rare.nxml"]
+
+
+def test_retrieve_for_case_caps_but_keeps_each_query_represented(monkeypatch) -> None:
+	_fake_case_search(
+		monkeypatch,
+		{
+			"summary": [_case_passage(f"s{index}.nxml") for index in range(4)],
+			"Rare dx": [_case_passage("rare.nxml")],
+		},
+	)
+
+	passages = retriever.retrieve_for_case("summary", ["Rare dx"], 2)
+
+	assert [passage["source"] for passage in passages] == ["s0.nxml", "rare.nxml"]
+
+
+def test_retrieve_for_case_empty_differential_is_summary_only(monkeypatch) -> None:
+	calls = _fake_case_search(monkeypatch, {"summary": [_case_passage("s.nxml")]})
+
+	passages = retriever.retrieve_for_case("summary", [], 12)
+
+	assert calls == [("summary", retriever.CASE_SUMMARY_LIMIT)]
+	assert len(passages) == 1

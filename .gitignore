@@ -8,9 +8,12 @@ __pycache__/
 !.env.example
 
 qdrant_data/
+qdrant_data.backup*/
+qdrant_data_full/
 data/raw_documents/
 data/processed/
 data/fine_tuning/
 data/chat_history.sqlite3*
 guidelines and content/
 evaluation/reports/
+.claude/

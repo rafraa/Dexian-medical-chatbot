@@ -1,14 +1,6 @@
-import json
-from urllib.request import Request, urlopen
+from config.settings import EMBEDDING_BATCH_SIZE, EMBEDDING_DIMENSION, EMBEDDING_MODEL
+from src.llm import ollama
 
-from config.settings import (
-	EMBEDDING_DIMENSION,
-	EMBEDDING_MODEL,
-	OLLAMA_BASE_URL,
-	OLLAMA_KEEP_ALIVE,
-)
-
-EMBEDDING_BATCH_SIZE = 32
 
 
 def embed_texts(texts: list[str]) -> list[list[float]]:
@@ -19,24 +11,8 @@ def embed_texts(texts: list[str]) -> list[list[float]]:
 	all_embeddings: list[list[float]] = []
 	for start in range(0, len(texts), EMBEDDING_BATCH_SIZE):
 		batch = texts[start : start + EMBEDDING_BATCH_SIZE]
-		body = json.dumps(
-			{
-				"model": EMBEDDING_MODEL,
-				"input": batch,
-				"keep_alive": OLLAMA_KEEP_ALIVE,
-			}
-		).encode("utf-8")
-		request = Request(
-			f"{OLLAMA_BASE_URL}/api/embed",
-			data=body,
-			headers={"Content-Type": "application/json"},
-			method="POST",
-		)
-		with urlopen(request, timeout=120) as response:
-			result = json.loads(response.read().decode("utf-8"))
-
-		embeddings = result.get("embeddings")
-		if not isinstance(embeddings, list) or len(embeddings) != len(batch):
+		embeddings = ollama.embed(batch)
+		if len(embeddings) != len(batch):
 			raise RuntimeError("Ollama returned an unexpected number of embeddings.")
 		if any(len(vector) != EMBEDDING_DIMENSION for vector in embeddings):
 			raise RuntimeError(

@@ -253,6 +253,8 @@
     }
     .message.user:hover .message-actions,
     .message.user:focus-within .message-actions { opacity: 1; }
+    .message-actions.assistant-actions { justify-content: flex-start; opacity: 1; margin-top: 4px; }
+    .copy-answer { display: inline-flex; align-items: center; gap: 5px; }
     .message-action {
       padding: 5px 9px;
       border: 0;
@@ -464,6 +466,18 @@
           button.addEventListener("click", action);
           actions.append(button);
         }
+        article.append(actions);
+      } else {
+        const actions = document.createElement("div");
+        actions.className = "message-actions assistant-actions";
+        const button = document.createElement("button");
+        button.className = "message-action copy-answer";
+        button.type = "button";
+        button.title = "Copy answer";
+        button.setAttribute("aria-label", "Copy answer");
+        button.innerHTML = COPY_ICON + "<span>Copy</span>";
+        button.addEventListener("click", () => copyAnswer(button, message.content));
+        actions.append(button);
         article.append(actions);
       }
       if (message.sources && message.sources.length) {
@@ -811,6 +825,26 @@
       } finally {
         regeneratingMessage = false;
       }
+    }
+
+    const COPY_ICON = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" ' +
+      'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+      '<rect x="9" y="9" width="13" height="13" rx="2"></rect>' +
+      '<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
+    const CHECK_ICON = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" ' +
+      'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+      '<polyline points="20 6 9 17 4 12"></polyline></svg>';
+
+    async function copyAnswer(button, content) {
+      try {
+        await navigator.clipboard.writeText(content);
+        button.innerHTML = CHECK_ICON + "<span>Copied</span>";
+        status.textContent = "Answer copied.";
+      } catch (error) {
+        status.textContent = `Could not copy answer: ${error.message}`;
+        return;
+      }
+      setTimeout(() => { button.innerHTML = COPY_ICON + "<span>Copy</span>"; }, 1500);
     }
 
     async function copyPrompt(content) {
