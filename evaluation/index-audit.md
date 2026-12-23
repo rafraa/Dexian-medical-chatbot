@@ -1,59 +1,59 @@
 # Medical-reference index audit
 
 - **Collection:** `dmd_medical_guidelines`
-- **Indexed chunks:** 27355
-- **Unique source documents:** 747
+- **Indexed chunks:** 230351
+- **Unique source documents:** 9654
 - **Chunks missing source metadata:** 0
 - **Chunks missing jurisdiction metadata:** 0
 
 ## Jurisdiction distribution
 
-- **UNSPECIFIED:** 27355 chunks
+- **UNSPECIFIED:** 230351 chunks
 
 ## Sources with most chunks (top 30)
 
-- **Utah Controlled Substance Prescribing — StatPearls** — `guidelines and content\article-127854.nxml`; 245 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2023; license: open-access
-- **Nonseminomatous Testicular Tumors — StatPearls** — `guidelines and content\article-130655.nxml`; 204 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2026; license: open-access
-- **Childhood Myopia and Ocular Development — StatPearls** — `guidelines and content\article-140261.nxml`; 187 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2026; license: open-access
-- **Traumatic Glaucoma — StatPearls** — `guidelines and content\article-133078.nxml`; 181 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2026; license: open-access
-- **Pediatric Cataract — StatPearls** — `guidelines and content\article-134015.nxml`; 178 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2026; license: open-access
-- **Peyronie Disease — StatPearls** — `guidelines and content\article-111973.nxml`; 170 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2024; license: open-access
-- **Parry-Romberg Syndrome — StatPearls** — `guidelines and content\article-139206.nxml`; 167 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2026; license: open-access
-- **Intermittent Exotropia — StatPearls** — `guidelines and content\article-139674.nxml`; 167 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2025; license: open-access
-- **Lens-Induced Glaucoma — StatPearls** — `guidelines and content\article-140081.nxml`; 159 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2026; license: open-access
-- **Kentucky KASPER and Controlled Substance Prescribing — StatPearls** — `guidelines and content\article-130922.nxml`; 147 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2023; license: open-access
-- **Transrectal Ultrasonography and Image-Guided Biopsies of the Prostate — StatPearls** — `guidelines and content\article-129473.nxml`; 144 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2025; license: open-access
-- **Tennessee Controlled Substance Prescribing for Acute and Chronic Pain — StatPearls** — `guidelines and content\article-130857.nxml`; 143 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2025; license: open-access
-- **Azoospermia — StatPearls** — `guidelines and content\article-136051.nxml`; 139 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2026; license: open-access
-- **Pythium Keratitis — StatPearls** — `guidelines and content\article-135487.nxml`; 135 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2025; license: open-access
-- **Malignant Pleural Effusion — StatPearls** — `guidelines and content\article-130747.nxml`; 135 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2024; license: open-access
-- **Chronic Prostatitis and Chronic Pelvic Pain Syndrome in Men — StatPearls** — `guidelines and content\article-141950.nxml`; 135 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2024; license: open-access
-- **Persistent Epithelial Defect — StatPearls** — `guidelines and content\article-135490.nxml`; 129 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2026; license: open-access
-- **Corneal Laceration Repair — StatPearls** — `guidelines and content\article-133074.nxml`; 127 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2026; license: open-access
-- **Cytomegalovirus Corneal Endotheliitis — StatPearls** — `guidelines and content\article-141778.nxml`; 127 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2025; license: open-access
-- **NP Safe Prescribing of Controlled Substances While Avoiding Drug Diversion — StatPearls** — `guidelines and content\article-126885.nxml`; 126 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2023; license: open-access
-- **Emerging Variants of SARS-CoV-2 and Novel Therapeutics Against Coronavirus (COVID-19) (Archived) — StatPearls** — `guidelines and content\article-132707.nxml`; 121 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2023; license: open-access
-- **Comprehensive Review of Bioterrorism — StatPearls** — `guidelines and content\article-131243.nxml`; 119 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2023; license: open-access
-- **Interstitial Cystitis/Bladder Pain Syndrome — StatPearls** — `guidelines and content\article-132252.nxml`; 115 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2024; license: open-access
-- **Duane Retraction Syndrome — StatPearls** — `guidelines and content\article-132856.nxml`; 112 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2025; license: open-access
-- **Posterior Vitreous Detachment — StatPearls** — `guidelines and content\article-110204.nxml`; 107 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2026; license: open-access
-- **Veteran and Military Mental Health Issues (Archived) — StatPearls** — `guidelines and content\article-131236.nxml`; 106 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2023; license: open-access
-- **Artificial Corneal Transplantation — StatPearls** — `guidelines and content\article-130673.nxml`; 106 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2026; license: open-access
-- **Dissociated Vertical Deviation — StatPearls** — `guidelines and content\article-139210.nxml`; 103 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2025; license: open-access
-- **Mucous Membrane Graft — StatPearls** — `guidelines and content\article-130794.nxml`; 99 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2026; license: open-access
-- **Microspherophakia — StatPearls** — `guidelines and content\article-141167.nxml`; 96 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2026; license: open-access
+- **TOC — StatPearls** — `data\raw_documents\statpearls-full\nxml\TOC.nxml`; 234 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2026; license: open-access
+- **Utah Controlled Substance Prescribing — StatPearls** — `data\raw_documents\statpearls-full\nxml\article-127854.nxml`; 218 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2023; license: open-access
+- **Prostate Cancer — StatPearls** — `data\raw_documents\statpearls-full\nxml\article-27833.nxml`; 208 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2024; license: open-access
+- **Ocular Ischemic Syndrome — StatPearls** — `data\raw_documents\statpearls-full\nxml\article-98155.nxml`; 168 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2026; license: open-access
+- **Traumatic Cataract — StatPearls** — `data\raw_documents\statpearls-full\nxml\article-144554.nxml`; 154 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2026; license: open-access
+- **Childhood Myopia and Ocular Development — StatPearls** — `data\raw_documents\statpearls-full\nxml\article-140261.nxml`; 153 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2026; license: open-access
+- **Traumatic Glaucoma — StatPearls** — `data\raw_documents\statpearls-full\nxml\article-133078.nxml`; 147 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2026; license: open-access
+- **Intermittent Exotropia — StatPearls** — `data\raw_documents\statpearls-full\nxml\article-139674.nxml`; 145 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2025; license: open-access
+- **Accommodative Insufficiency — StatPearls** — `data\raw_documents\statpearls-full\nxml\article-142915.nxml`; 143 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2026; license: open-access
+- **Rhinoplasty — StatPearls** — `data\raw_documents\statpearls-full\nxml\article-28523.nxml`; 142 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2024; license: open-access
+- **Parry-Romberg Syndrome — StatPearls** — `data\raw_documents\statpearls-full\nxml\article-139206.nxml`; 141 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2026; license: open-access
+- **Contact Lenses: Principles, Uses and Related Complications — StatPearls** — `data\raw_documents\statpearls-full\nxml\article-143862.nxml`; 141 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2026; license: open-access
+- **Retinoblastoma — StatPearls** — `data\raw_documents\statpearls-full\nxml\article-28458.nxml`; 140 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2025; license: open-access
+- **Pediatric Cataract — StatPearls** — `data\raw_documents\statpearls-full\nxml\article-134015.nxml`; 139 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2026; license: open-access
+- **Enophthalmos — StatPearls** — `data\raw_documents\statpearls-full\nxml\article-21135.nxml`; 139 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2025; license: open-access
+- **Lens-Induced Glaucoma — StatPearls** — `data\raw_documents\statpearls-full\nxml\article-140081.nxml`; 139 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2026; license: open-access
+- **Charles Bonnet Syndrome — StatPearls** — `data\raw_documents\statpearls-full\nxml\article-142989.nxml`; 135 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2025; license: open-access
+- **Blunt Eye Trauma — StatPearls** — `data\raw_documents\statpearls-full\nxml\article-21506.nxml`; 134 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2026; license: open-access
+- **Duane-Radial Ray Syndrome (Okihiro Syndrome) — StatPearls** — `data\raw_documents\statpearls-full\nxml\article-163573.nxml`; 133 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2026; license: open-access
+- **Allergic Conjunctivitis — StatPearls** — `data\raw_documents\statpearls-full\nxml\article-19890.nxml`; 131 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2026; license: open-access
+- **Artificial Intelligence and Deep Learning in the Diagnosis of Pythium Keratitis — StatPearls** — `data\raw_documents\statpearls-full\nxml\article-181909.nxml`; 130 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2026; license: open-access
+- **Ophthalmia Neonatorum (Neonatal Conjunctivitis) — StatPearls** — `data\raw_documents\statpearls-full\nxml\article-26203.nxml`; 127 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2025; license: open-access
+- **Differentiating Pythium Keratitis From Fungal and Acanthamoeba Keratitis: A Practical Guide — StatPearls** — `data\raw_documents\statpearls-full\nxml\article-181910.nxml`; 125 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2026; license: open-access
+- **Male Infertility — StatPearls** — `data\raw_documents\statpearls-full\nxml\article-23503.nxml`; 119 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2026; license: open-access
+- **West Virginia Opioid Prescribing for Chronic Pain While Avoiding Drug Diversion — StatPearls** — `data\raw_documents\statpearls-full\nxml\article-125801.nxml`; 118 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2023; license: open-access
+- **Florida Controlled Substance Prescribing — StatPearls** — `data\raw_documents\statpearls-full\nxml\article-126937.nxml`; 117 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2022; license: open-access
+- **Kentucky KASPER and Controlled Substance Prescribing — StatPearls** — `data\raw_documents\statpearls-full\nxml\article-130922.nxml`; 117 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2023; license: open-access
+- **Strabismus — StatPearls** — `data\raw_documents\statpearls-full\nxml\article-29513.nxml`; 116 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2026; license: open-access
+- **Bacterial Endophthalmitis — StatPearls** — `data\raw_documents\statpearls-full\nxml\article-21111.nxml`; 115 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2026; license: open-access
+- **Pythium Keratitis — StatPearls** — `data\raw_documents\statpearls-full\nxml\article-135487.nxml`; 115 chunks; 1 pages; jurisdiction(s): UNSPECIFIED; source type: reference_chapter; guideline status: not_verified; type: book chapter; publisher: StatPearls Publishing; year: 2025; license: open-access
 
 ## Metadata coverage
 
-- **book_title:** 747 source documents
-- **document_type:** 747 source documents
-- **guideline_status:** 747 source documents
-- **license:** 747 source documents
-- **license_url:** 747 source documents
-- **publication_year:** 747 source documents
-- **publisher:** 747 source documents
-- **source_type:** 747 source documents
-- **title:** 747 source documents
+- **book_title:** 9654 source documents
+- **document_type:** 9654 source documents
+- **guideline_status:** 9654 source documents
+- **license:** 9654 source documents
+- **license_url:** 9654 source documents
+- **publication_year:** 9654 source documents
+- **publisher:** 9654 source documents
+- **source_type:** 9654 source documents
+- **title:** 9654 source documents
 
 ## Metadata limitations
 
