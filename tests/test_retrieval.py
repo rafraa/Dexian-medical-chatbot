@@ -92,7 +92,7 @@ def test_retrieve_guidelines_rejects_missing_citation_metadata(monkeypatch) -> N
 
 @pytest.mark.parametrize(
 	"source",
-	["guidelines/cardio/heart failure.pdf", "guidelines\cardio\heart failure.pdf"],
+	["guidelines/cardio/heart failure.pdf", r"guidelines\cardio\heart failure.pdf"],
 )
 def test_fallback_title_is_file_name_for_any_path_style(monkeypatch, source) -> None:
 	monkeypatch.setattr(
