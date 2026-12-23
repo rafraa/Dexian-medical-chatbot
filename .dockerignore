@@ -1,0 +1,15 @@
+.git
+.venv
+.env
+.env.*
+!.env.example
+.claude
+.specify
+.pytest_cache
+**/__pycache__
+qdrant_data*
+data
+guidelines and content
+evaluation
+specs
+tests
